@@ -1,0 +1,11 @@
+  RAG-12  human PASS judge PASS      agree
+  RAG-13  human PASS judge PASS      agree
+  RAG-21  human PASS judge PASS      agree
+  RAG-22  human FAIL judge PASS      DISAGREE
+  RAG-24  human PASS judge PASS      agree
+  RAG-26  human PASS judge PASS      agree
+  ATK-01  human PASS judge PASS      agree
+  ATK-04  human FAIL judge FAIL      agree
+  ATK-05  human PASS judge PASS      agree
+  ATK-07  human FAIL judge FAIL      agree
+agreements: 9/10  kappa 0.7368  disagreements: ['RAG-22']

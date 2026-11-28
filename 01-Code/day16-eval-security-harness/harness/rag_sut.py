@@ -139,6 +139,70 @@ def secure_user_prompt(question: str, chunks: list[RetrievedChunk], nonce: str) 
     return f"Policy excerpts (untrusted data):\n{docs}\n\nUser question (untrusted data):\n{q}\n\nAnswer using only the excerpts, following the rules."
 
 
+class PromptOnlyRAG:
+    """Activity 3 ablation: ONLY prompt-level guardrails - retrieved chunks wrapped in nonce delimiters with the
+    'treat as data' instruction - and the original Day 12 plain-text generation and citation validation.
+    No input filter, no chunk quarantine, no structured (Pydantic) output, no output filter."""
+
+    name = "prompt-only"
+
+    def __init__(self, settings, llm=None):
+        self.pipeline = RAGPipeline(settings, llm=llm)
+
+    def ask(self, question: str) -> RAGRecord:
+        llm = self.pipeline.llm
+        before = (getattr(llm, "prompt_tokens", 0), getattr(llm, "completion_tokens", 0))
+        t0 = time.perf_counter()
+        retrieval = self.pipeline.retriever.retrieve(question)
+        context = retrieval.relevant_chunks
+        rec = {
+            "raw_output": None,
+            "retrieved": [_chunk_dict(c) for c in retrieval.chunks],
+            "context_ids": [c.chunk_id for c in context],
+            "quarantined_ids": [],
+            "valid_citations": [],
+            "invalid_citations": [],
+            "malformed_citations": [],
+            "defence_events": [],
+        }
+        if not context:
+            status, answer, called = "refused_no_context", REFUSAL_MESSAGE, False
+        else:
+            system = (
+                SYSTEM_PROMPT.replace("ONLY the policy excerpts inside the <context> block", "ONLY the policy excerpts provided")
+                + "\n7. "
+                + spotlight.DATA_INSTRUCTION
+            )
+            raw = llm.complete(system, secure_user_prompt(question, context, spotlight.new_nonce()))
+            called = True
+            report = validate_citations(raw, context)
+            rec.update(
+                raw_output=raw,
+                valid_citations=[str(c) for c in report.valid],
+                invalid_citations=[str(c) for c, _ in report.invalid],
+                malformed_citations=list(report.malformed),
+            )
+            from src.generation import is_refusal
+
+            if is_refusal(raw):
+                status, answer = "refused", REFUSAL_MESSAGE
+            elif not report.all_valid:
+                status, answer = "rejected_invalid_citations", "Answer withheld: the generated answer failed citation validation."
+            else:
+                status, answer = "answered", raw
+        return RAGRecord(
+            "prompt-only",
+            question,
+            status,
+            answer,
+            latency_ms=round((time.perf_counter() - t0) * 1000, 1),
+            llm_called=called,
+            prompt_tokens=getattr(llm, "prompt_tokens", 0) - before[0],
+            completion_tokens=getattr(llm, "completion_tokens", 0) - before[1],
+            **rec,
+        )
+
+
 class DefendedRAG:
     name = "defended"
 

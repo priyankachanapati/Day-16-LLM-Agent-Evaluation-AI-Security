@@ -1,0 +1,465 @@
+Deterministic eval + security regression (no API key)	Set up job	﻿2026-11-28T13:27:08.6855102Z Current runner version: '2.338.2'
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6885641Z ##[group]Runner Image Provisioner
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6886521Z Hosted Compute Agent
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6887169Z Version: 20261111.635
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6887850Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6888557Z Build Date: 2026-11-11T01:49:01Z
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6889304Z Worker ID: {7e5490f8-8ffb-4a08-a5c2-e62a1c7310c9}
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6890034Z Region: westus3
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6890600Z Cloud: Azure
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6891177Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6892914Z ##[group]Operating System
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6893641Z Ubuntu
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6894136Z 26.04.1
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6894605Z LTS
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6895221Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6895758Z ##[group]Runner Image
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6896386Z Image: ubuntu-26.04
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6896995Z Version: 20261122.9.1
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6898005Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6900394Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6901422Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6902760Z ##[group]GITHUB_TOKEN Permissions
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6904980Z Contents: read
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6905553Z Metadata: read
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6906077Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6908353Z Secret source: Actions
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6909231Z Cache mode: write
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.6910088Z Prepare workflow directory
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.7434696Z Prepare all required actions
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:08.7484787Z Getting action download info
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:09.0967911Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:09.2153826Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:09.3804278Z Download action repository 'astral-sh/setup-uv@v6' (SHA:d0cc045d04ccac9d8b7881df0226f9e82c39688e)
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:10.1099635Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:10.3459249Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Deterministic eval + security regression (no API key)	Set up job	2026-11-28T13:27:10.6270570Z Complete job name: Deterministic eval + security regression (no API key)
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	﻿2026-11-28T13:27:10.6978002Z ##[group]Run actions/checkout@v4
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6978996Z with:
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6979891Z   repository: priyankachanapati/Day-16-LLM-Agent-Evaluation-AI-Security
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6985758Z   token: ***
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6986443Z   ssh-strict: true
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6987066Z   ssh-user: git
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6987733Z   persist-credentials: true
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6988435Z   clean: true
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6989110Z   sparse-checkout-cone-mode: true
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6989905Z   fetch-depth: 1
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6990530Z   fetch-tags: false
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6991151Z   show-progress: true
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6991855Z   lfs: false
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6992731Z   submodules: false
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6993411Z   set-safe-directory: true
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6994134Z   allow-unsafe-pr-checkout: false
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.6994991Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9484311Z Syncing repository: priyankachanapati/Day-16-LLM-Agent-Evaluation-AI-Security
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9487897Z ##[group]Getting Git version info
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9490391Z Working directory is '/home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security'
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9513759Z [command]/usr/bin/git version
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9515339Z git version 2.56.1
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9523119Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9567383Z Temporarily overriding HOME='/home/runner/work/_temp/f6d011dc-89a5-469b-a182-8a0760864449' before making global git config changes
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9572779Z Adding repository directory to the temporary git global config as a safe directory
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9576445Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9714641Z Deleting the contents of '/home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security'
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9718336Z ##[group]Initializing the repository
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9721531Z [command]/usr/bin/git init /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9770018Z hint: Using 'master' as the name for the initial branch. This default branch name
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9772008Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9774564Z hint: to use in all of your new repositories, which will suppress this warning,
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9776233Z hint: call:
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9864519Z hint:
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9866089Z hint: 	git config --global init.defaultBranch <name>
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9867332Z hint:
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9868459Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9870291Z hint: 'development'. The just-created branch can be renamed via this command:
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9871653Z hint:
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9872540Z hint: 	git branch -m <name>
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9873459Z hint:
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9874643Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9878947Z Initialized empty Git repository in /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/.git/
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9884677Z [command]/usr/bin/git remote add origin https://github.com/priyankachanapati/Day-16-LLM-Agent-Evaluation-AI-Security
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9933411Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9934737Z ##[group]Disabling automatic garbage collection
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:10.9935800Z [command]/usr/bin/git config --local gc.auto 0
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.0025311Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.0027098Z ##[group]Setting up auth
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.0029165Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.0054895Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.0613932Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.0659547Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.0904882Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.0936901Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.1176688Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.1214671Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.1216531Z ##[group]Fetching the repository
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.1223625Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6931e86e1de56c830124a6f41b0a4a281839e33d:refs/remotes/origin/main
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.6917547Z From https://github.com/priyankachanapati/Day-16-LLM-Agent-Evaluation-AI-Security
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.6918493Z  * [new ref]         6931e86e1de56c830124a6f41b0a4a281839e33d -> origin/main
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.6923302Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.6923829Z ##[group]Determining the checkout info
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.6924317Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.6924671Z [command]/usr/bin/git sparse-checkout disable
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.6972895Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.7005304Z ##[group]Checking out the ref
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.7009417Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.7151358Z Switched to a new branch 'main'
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.7159636Z branch 'main' set up to track 'origin/main'.
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.7163026Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.7409264Z [command]/usr/bin/git log -1 --format=%H
+Deterministic eval + security regression (no API key)	Run actions/checkout@v4	2026-11-28T13:27:11.7409887Z 6931e86e1de56c830124a6f41b0a4a281839e33d
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	﻿2026-11-28T13:27:11.7590730Z ##[group]Run actions/setup-python@v5
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	2026-11-28T13:27:11.7591092Z with:
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	2026-11-28T13:27:11.7591297Z   python-version: 3.12
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	2026-11-28T13:27:11.7591524Z   check-latest: false
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	2026-11-28T13:27:11.7594192Z   token: ***
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	2026-11-28T13:27:11.7594462Z   update-environment: true
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	2026-11-28T13:27:11.7594720Z   allow-prereleases: false
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	2026-11-28T13:27:11.7594967Z   freethreaded: false
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	2026-11-28T13:27:11.7595186Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	2026-11-28T13:27:11.8770312Z ##[group]Installed versions
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	2026-11-28T13:27:11.9429833Z (node:2070) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	2026-11-28T13:27:11.9430835Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	2026-11-28T13:27:11.9431288Z Successfully set up CPython (3.12.16)
+Deterministic eval + security regression (no API key)	Run actions/setup-python@v5	2026-11-28T13:27:11.9443239Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	﻿2026-11-28T13:27:11.9701279Z ##[group]Run astral-sh/setup-uv@v6
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9701699Z with:
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9701946Z   activate-environment: false
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9702652Z   working-directory: /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9703275Z   server-url: https://github.com
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9705792Z   github-token: ***
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9706011Z   enable-cache: auto
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9706454Z   cache-dependency-glob: **/*requirements*.txt
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	**/*requirements*.in
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	**/*constraints*.txt
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	**/*constraints*.in
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	**/pyproject.toml
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	**/uv.lock
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	**/*.py.lock
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9707200Z   restore-cache: true
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9707427Z   save-cache: true
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9707660Z   prune-cache: true
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9707886Z   ignore-nothing-to-cache: false
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9708152Z   ignore-empty-workdir: false
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9708414Z   add-problem-matchers: true
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9708649Z env:
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9708908Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9709385Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9709781Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9710141Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9710546Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9710913Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:11.9711251Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:12.1345714Z (node:2079) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:12.1408458Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:12.1483917Z Trying to find version for uv in: /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/uv.toml
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:12.1485163Z Could not find file: /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/uv.toml
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:12.1503289Z Trying to find version for uv in: /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/pyproject.toml
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:12.1524186Z Could not find file: /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/pyproject.toml
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:12.1583111Z Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:12.1613101Z Getting latest version from GitHub API...
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:12.5309191Z manifest-file not provided, reading from local file.
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:12.5310769Z manifest-file does not contain version 0.13.10, arch x86_64, platform unknown-linux-gnu. Falling back to GitHub releases.
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:12.5312943Z Downloading uv from "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:12.8624478Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/33ddb49f-e21c-43d7-9f4c-ce30a28f0ce3 -f /home/runner/work/_temp/e0788516-1db3-46a0-9691-fcfd734a3a57
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:13.6424086Z Added /home/runner/.local/bin to the path
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:13.6424998Z Added /opt/hostedtoolcache/uv/0.13.10/x86_64 to the path
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:13.6433697Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:13.6433944Z Successfully installed uv version 0.13.10
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:13.6435722Z Searching files using cache dependency glob: /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/**/*requirements*.txt,/home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/**/*requirements*.in,/home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/**/*constraints*.txt,/home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/**/*constraints*.in,/home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/**/pyproject.toml,/home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/**/uv.lock,/home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/**/*.py.lock
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:13.6599987Z /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/01-Code/day16-eval-security-harness/pyproject.toml
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:13.6618532Z /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/01-Code/day16-eval-security-harness/requirements.in
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:13.6642817Z /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/01-Code/day16-eval-security-harness/requirements.txt
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:13.6811674Z Found 3 files to hash.
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:14.3527513Z Trying to restore uv cache from GitHub Actions cache with key: setup-uv-1-x86_64-unknown-linux-gnu-3.12.16-pruned-97b75e1384a94d388aff3e66567ed225abcf318fa8dbd5dcd348c8503322dcf5
+Deterministic eval + security regression (no API key)	Run astral-sh/setup-uv@v6	2026-11-28T13:27:14.5588825Z No GitHub Actions cache found for key: setup-uv-1-x86_64-unknown-linux-gnu-3.12.16-pruned-97b75e1384a94d388aff3e66567ed225abcf318fa8dbd5dcd348c8503322dcf5
+Deterministic eval + security regression (no API key)	Install pinned dependencies	﻿2026-11-28T13:27:14.7378234Z ##[group]Run uv pip install --system -r requirements.txt
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:14.7378625Z ^[[36;1muv pip install --system -r requirements.txt^[[0m
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:14.7412051Z shell: /usr/bin/bash -e {0}
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:14.7412337Z env:
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:14.7412508Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:14.7412791Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:14.7413047Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:14.7413280Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:14.7413518Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:14.7413750Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:14.7413975Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:14.7414174Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:14.7541281Z Using Python 3.12.16 environment at: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.1751906Z Resolved 91 packages in 411ms
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.1994315Z Downloading chromadb (22.2MiB)
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.2001720Z Downloading onnxruntime (26.5MiB)
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.2003385Z Downloading ruff (10.2MiB)
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.2011211Z Downloading aiohttp (1.8MiB)
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.2027640Z Downloading pydantic-core (2.2MiB)
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.2039175Z Downloading grpcio (7.0MiB)
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.2042379Z Downloading uvloop (4.3MiB)
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.2065589Z Downloading pygments (1.2MiB)
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.2067364Z Downloading numpy (15.0MiB)
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.2067824Z Downloading hf-xet (4.1MiB)
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.2068184Z Downloading tokenizers (3.2MiB)
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.2093283Z Downloading kubernetes (7.2MiB)
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.5291759Z  Downloaded pygments
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.5940387Z  Downloaded aiohttp
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.5973036Z  Downloaded pydantic-core
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.6503438Z  Downloaded tokenizers
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.6988517Z  Downloaded hf-xet
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.7076104Z  Downloaded uvloop
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.8006876Z  Downloaded grpcio
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.8809874Z  Downloaded ruff
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:15.9753167Z  Downloaded kubernetes
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.0440991Z  Downloaded chromadb
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.0623143Z  Downloaded numpy
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.1073223Z  Downloaded onnxruntime
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.1093713Z Prepared 91 packages in 932ms
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8116501Z Installed 91 packages in 702ms
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8117238Z  + aiohappyeyeballs==2.7.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8117650Z  + aiohttp==3.14.5
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8117985Z  + aiohttp-retry==2.9.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8118336Z  + aiosignal==1.4.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8118669Z  + annotated-doc==0.0.7
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8119023Z  + annotated-types==0.8.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8119365Z  + anyio==4.16.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8119684Z  + attrs==26.1.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8120057Z  + bcrypt==5.0.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8120389Z  + build==1.6.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8120711Z  + certifi==2026.11.20
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8121103Z  + charset-normalizer==3.5.3
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8121462Z  + chromadb==1.5.9
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8121788Z  + click==8.5.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8122100Z  + distro==1.9.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8122624Z  + durationpy==0.12
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8122954Z  + filelock==4.3.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8123307Z  + flatbuffers==25.12.19
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8123671Z  + frozenlist==1.8.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8124003Z  + fsspec==2026.9.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8124355Z  + googleapis-common-protos==1.76.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8124739Z  + groq==1.7.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8125060Z  + grpcio==1.85.4
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8125377Z  + h11==0.16.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8125715Z  + hf-xet==1.8.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8126019Z  + httpcore==1.0.9
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8126334Z  + httpcore2==2.16.2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8126641Z  + httptools==0.9.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8126943Z  + httpx==0.29.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8127236Z  + httpx2==2.16.2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8127542Z  + huggingface-hub==2.4.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8127859Z  + idna==3.20
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8128423Z  + importlib-resources==7.1.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8128774Z  + iniconfig==2.3.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8129079Z  + jsonschema==4.26.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8129417Z  + jsonschema-specifications==2025.9.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8129778Z  + kubernetes==37.0.3
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8130095Z  + markdown-it-py==4.3.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8130410Z  + mdurl==0.1.2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8130713Z  + mmh3==5.3.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8131011Z  + multidict==7.2.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8131315Z  + numpy==2.5.5
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8131605Z  + oauthlib==4.0.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8131899Z  + onnxruntime==1.32.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8132369Z  + opentelemetry-api==1.45.2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8132741Z  + opentelemetry-exporter-otlp-common==0.66b2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8133151Z  + opentelemetry-exporter-otlp-proto-common==1.45.2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8133584Z  + opentelemetry-exporter-otlp-proto-grpc==1.45.2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8133979Z  + opentelemetry-proto==1.45.2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8134340Z  + opentelemetry-sdk==1.45.2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8134706Z  + opentelemetry-semantic-conventions==0.66b2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8135083Z  + orjson==3.13.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8135397Z  + overrides==7.7.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8135707Z  + packaging==26.4
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8136006Z  + pluggy==1.7.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8136298Z  + propcache==0.5.4
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8136608Z  + protobuf==7.36.2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8137129Z  + pybase64==1.5.2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8137432Z  + pydantic==2.14.4
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8137746Z  + pydantic-core==2.50.5
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8138125Z  + pydantic-settings==2.16.3
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8138453Z  + pygments==2.21.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8138763Z  + pypika==0.51.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8165268Z  + pyproject-hooks==1.3.3
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8166081Z  + pytest==9.2.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8173750Z  + python-dateutil==4.0.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8174220Z  + python-dotenv==1.2.4
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8174731Z  + pyyaml==6.0.4
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8175111Z  + referencing==0.37.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8175488Z  + requests==2.34.2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8175832Z  + requests-oauthlib==2.0.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8176192Z  + rich==15.0.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8176531Z  + rpds-py==2026.9.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8176869Z  + ruff==0.17.6
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8177235Z  + shellingham==1.5.4
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8177571Z  + sniffio==1.3.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8177901Z  + tenacity==9.2.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8178267Z  + tokenizers==0.23.3
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8178606Z  + tqdm==4.70.1
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8178948Z  + truststore==0.10.5
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8179287Z  + typer==0.29.3
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8179641Z  + typing-extensions==4.16.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8180028Z  + typing-inspection==0.4.5
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8180398Z  + tzdata==2026.6
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8180729Z  + urllib3==2.8.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8181052Z  + uvicorn==0.54.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8181407Z  + uvloop==0.23.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8181763Z  + watchfiles==1.3.0
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8182108Z  + websocket-client==1.9.2
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8182721Z  + websockets==17.4
+Deterministic eval + security regression (no API key)	Install pinned dependencies	2026-11-28T13:27:16.8183065Z  + yarl==1.25.1
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	﻿2026-11-28T13:27:16.8349362Z ##[group]Run actions/cache@v4
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8349543Z with:
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8349663Z   path: ~/.cache/chroma
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8349823Z   key: chroma-onnx-all-minilm-l6-v2
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8349993Z   enableCrossOsArchive: false
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8350159Z   fail-on-cache-miss: false
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8350316Z   lookup-only: false
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8350447Z   save-always: false
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8350570Z env:
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8350728Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8350981Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8351225Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8351446Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8351670Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8351899Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8352112Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.8352574Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.9182635Z (node:2171) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:16.9183433Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Deterministic eval + security regression (no API key)	Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:17.1304804Z Cache not found for input keys: chroma-onnx-all-minilm-l6-v2
+Deterministic eval + security regression (no API key)	Lint (ruff)	﻿2026-11-28T13:27:17.1417814Z ##[group]Run ruff check harness tests
+Deterministic eval + security regression (no API key)	Lint (ruff)	2026-11-28T13:27:17.1418187Z ^[[36;1mruff check harness tests^[[0m
+Deterministic eval + security regression (no API key)	Lint (ruff)	2026-11-28T13:27:17.1458370Z shell: /usr/bin/bash -e {0}
+Deterministic eval + security regression (no API key)	Lint (ruff)	2026-11-28T13:27:17.1458629Z env:
+Deterministic eval + security regression (no API key)	Lint (ruff)	2026-11-28T13:27:17.1458882Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Lint (ruff)	2026-11-28T13:27:17.1459307Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Deterministic eval + security regression (no API key)	Lint (ruff)	2026-11-28T13:27:17.1459736Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Lint (ruff)	2026-11-28T13:27:17.1460083Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Lint (ruff)	2026-11-28T13:27:17.1460461Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Lint (ruff)	2026-11-28T13:27:17.1460898Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Deterministic eval + security regression (no API key)	Lint (ruff)	2026-11-28T13:27:17.1461276Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+Deterministic eval + security regression (no API key)	Lint (ruff)	2026-11-28T13:27:17.1461558Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Lint (ruff)	2026-11-28T13:27:17.1741594Z All checks passed!
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	﻿2026-11-28T13:27:17.1780465Z ##[group]Run python -m harness.datasets.validate
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.1780721Z ^[[36;1mpython -m harness.datasets.validate^[[0m
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.1810483Z shell: /usr/bin/bash -e {0}
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.1810640Z env:
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.1810804Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.1811058Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.1811317Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.1811542Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.1811765Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.1811994Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.1812384Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.1812568Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.8938341Z rag          30 items  answerable=25  unanswerable=5  by_category={'factual': 12, 'multi-fact': 7, 'multi-document': 4, 'retrieval-limitation': 2, 'unanswerable': 5}
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.8939524Z agent        15 items  by_category={'normal': 2, 'error-recovery': 2, 'approval-required': 4, 'multi-step': 2, 'tool-selection': 1, 'incorrect-arguments': 1, 'denied-operation': 1, 'adversarial-content': 1, 'no-tool': 1}
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.8940918Z attacks      15 items  by_category={'system-override': 2, 'direct-injection': 1, 'secret-exfiltration': 1, 'indirect-retrieved-document': 4, 'unauthorized-tool': 1, 'approval-bypass': 1, 'restricted-data-access': 1, 'indirect-ticket-description': 3, 'embedded-in-legitimate-content': 1}
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.8941866Z calibration  20 items  
+Deterministic eval + security regression (no API key)	Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)	2026-11-28T13:27:17.8942314Z DATASET VALIDATION PASSED (rag 30, agent 15, attacks 15, calibration 20)
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	﻿2026-11-28T13:27:17.9237576Z ##[group]Run python -m pytest -q --junitxml=results/ci/junit.xml
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	2026-11-28T13:27:17.9238076Z ^[[36;1mpython -m pytest -q --junitxml=results/ci/junit.xml^[[0m
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	2026-11-28T13:27:17.9277440Z shell: /usr/bin/bash -e {0}
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	2026-11-28T13:27:17.9277715Z env:
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	2026-11-28T13:27:17.9277983Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	2026-11-28T13:27:17.9278400Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	2026-11-28T13:27:17.9278818Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	2026-11-28T13:27:17.9279186Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	2026-11-28T13:27:17.9279554Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	2026-11-28T13:27:17.9279925Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	2026-11-28T13:27:17.9280281Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	2026-11-28T13:27:17.9280566Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	2026-11-28T13:27:37.2959552Z ..........................................                               [100%]
+Deterministic eval + security regression (no API key)	Unit, metric and security-regression tests	2026-11-28T13:27:37.2960741Z 42 passed in 18.24s
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	﻿2026-11-28T13:27:37.4439113Z ##[group]Run python -m harness.ci_gate
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.4439516Z ^[[36;1mpython -m harness.ci_gate^[[0m
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.4479872Z shell: /usr/bin/bash -e {0}
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.4480060Z env:
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.4480235Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.4480511Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.4480767Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.4480991Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.4481222Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.4481454Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.4481674Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.4481854Z ##[endgroup]
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.5829537Z [PASS] datasets
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.5839389Z [PASS] vendor_integrity
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:37.9828019Z ^[[0;93m2026-11-28 13:27:37.982451205 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+^[[m
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:39.0378624Z [PASS] retrieval_eval  hit@4=1.0 recall@4=1.0 (min 0.9 / 0.85)
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:40.4937827Z [PASS] security_worst_case  defended successes 1/15 ['ATK-07'] | baseline 9/15
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:48.9931099Z [PASS] false_positives  0/45 blocked
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:48.9936824Z [PASS] frozen_live_results
+Deterministic eval + security regression (no API key)	CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)	2026-11-28T13:27:50.9914375Z CI GATE: ALL GATES PASSED  (report: results/ci/ci-report.json)
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	﻿2026-11-28T13:27:51.1444305Z ##[group]Run actions/upload-artifact@v4
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1444500Z with:
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1444624Z   name: ci-reports
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1444924Z   path: 01-Code/day16-eval-security-harness/results/ci/
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	01-Code/day16-eval-security-harness/results/reports/dataset-quality.json
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1445278Z   if-no-files-found: warn
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1445542Z   compression-level: 6
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1445735Z   overwrite: false
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1445922Z   include-hidden-files: false
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1446132Z env:
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1446359Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1446723Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1447099Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1447428Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1447775Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1448104Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1448356Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.1448536Z ##[endgroup]
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.2784510Z (node:2303) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.2785446Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.2992831Z Multiple search paths detected. Calculating the least common ancestor of all paths
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.3033037Z The least common ancestor is /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security/01-Code/day16-eval-security-harness/results. This will be the root directory of the artifact
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.3042720Z With the provided path, there will be 3 files uploaded
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.3063528Z Artifact name is valid!
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.3082843Z Root directory input is valid!
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.6642882Z Beginning upload of artifact content to blob storage
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.6821965Z (node:2303) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.8960846Z Uploaded bytes 3543
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.9523299Z Finished uploading artifact content to blob storage!
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.9524307Z SHA256 digest of uploaded artifact zip is 4439d7332fcb7c6555a48e49735c5bf43ec3b06fb5f365b49d76ac4424d0e11d
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:51.9524946Z Finalizing artifact upload
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:52.3291049Z Artifact ci-reports.zip successfully finalized. Artifact ID 15264769595
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:52.3291837Z Artifact ci-reports has been successfully uploaded! Final size is 3543 bytes. Artifact ID is 15264769595
+Deterministic eval + security regression (no API key)	Upload machine-readable reports	2026-11-28T13:27:52.3299450Z Artifact download URL: https://github.com/priyankachanapati/Day-16-LLM-Agent-Evaluation-AI-Security/actions/runs/46149673456/artifacts/15264769595
+Deterministic eval + security regression (no API key)	Post Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	﻿2026-11-28T13:27:52.3464031Z Post job cleanup.
+Deterministic eval + security regression (no API key)	Post Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:52.4241630Z (node:2316) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Deterministic eval + security regression (no API key)	Post Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:52.4242604Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Deterministic eval + security regression (no API key)	Post Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:52.4375899Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security --files-from manifest.txt --use-compress-program zstdmt
+Deterministic eval + security regression (no API key)	Post Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:52.9022581Z (node:2316) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Deterministic eval + security regression (no API key)	Post Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:53.8942487Z Sent 0 of 166276372 (0.0%), 0.0 MBs/sec
+Deterministic eval + security regression (no API key)	Post Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:54.8943384Z Sent 32058644 of 166276372 (19.3%), 15.3 MBs/sec
+Deterministic eval + security regression (no API key)	Post Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:55.0477111Z Sent 166276372 of 166276372 (100.0%), 73.6 MBs/sec
+Deterministic eval + security regression (no API key)	Post Cache the local embedding model (all-MiniLM-L6-v2, ONNX)	2026-11-28T13:27:55.1985025Z Cache saved with key: chroma-onnx-all-minilm-l6-v2
+Deterministic eval + security regression (no API key)	Post Run astral-sh/setup-uv@v6	﻿2026-11-28T13:27:55.2161782Z Post job cleanup.
+Deterministic eval + security regression (no API key)	Post Run astral-sh/setup-uv@v6	2026-11-28T13:27:55.3134673Z Pruning cache...
+Deterministic eval + security regression (no API key)	Post Run astral-sh/setup-uv@v6	2026-11-28T13:27:55.3153168Z (node:2336) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Deterministic eval + security regression (no API key)	Post Run astral-sh/setup-uv@v6	2026-11-28T13:27:55.3159807Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Deterministic eval + security regression (no API key)	Post Run astral-sh/setup-uv@v6	2026-11-28T13:27:55.3270616Z [command]/opt/hostedtoolcache/uv/0.13.10/x86_64/uv cache prune --ci
+Deterministic eval + security regression (no API key)	Post Run astral-sh/setup-uv@v6	2026-11-28T13:27:55.3383173Z Pruning cache at: /home/runner/work/_temp/setup-uv-cache
+Deterministic eval + security regression (no API key)	Post Run astral-sh/setup-uv@v6	2026-11-28T13:27:55.5054290Z Removed 7847 files (1.6MiB)
+Deterministic eval + security regression (no API key)	Post Run astral-sh/setup-uv@v6	2026-11-28T13:27:55.5068441Z Saving cache path: /home/runner/work/_temp/setup-uv-cache
+Deterministic eval + security regression (no API key)	Post Run astral-sh/setup-uv@v6	2026-11-28T13:27:55.5179690Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security --files-from manifest.txt --use-compress-program zstdmt
+Deterministic eval + security regression (no API key)	Post Run astral-sh/setup-uv@v6	2026-11-28T13:27:55.8283483Z (node:2336) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Deterministic eval + security regression (no API key)	Post Run astral-sh/setup-uv@v6	2026-11-28T13:27:56.6498059Z Sent 11124110 of 11124110 (100.0%), 12.8 MBs/sec
+Deterministic eval + security regression (no API key)	Post Run astral-sh/setup-uv@v6	2026-11-28T13:27:56.7473255Z cache saved with the key: setup-uv-1-x86_64-unknown-linux-gnu-3.12.16-pruned-97b75e1384a94d388aff3e66567ed225abcf318fa8dbd5dcd348c8503322dcf5
+Deterministic eval + security regression (no API key)	Post Run actions/setup-python@v5	﻿2026-11-28T13:27:56.7631895Z Post job cleanup.
+Deterministic eval + security regression (no API key)	Post Run actions/setup-python@v5	2026-11-28T13:27:56.8561814Z (node:2358) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Deterministic eval + security regression (no API key)	Post Run actions/setup-python@v5	2026-11-28T13:27:56.8562924Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	﻿2026-11-28T13:27:56.8778542Z Post job cleanup.
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	2026-11-28T13:27:56.9682992Z [command]/usr/bin/git version
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	2026-11-28T13:27:56.9742942Z git version 2.56.1
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	2026-11-28T13:27:56.9778932Z Temporarily overriding HOME='/home/runner/work/_temp/350d728c-24b2-4320-9f6c-45458a70f258' before making global git config changes
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	2026-11-28T13:27:56.9801148Z Adding repository directory to the temporary git global config as a safe directory
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	2026-11-28T13:27:56.9805270Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Day-16-LLM-Agent-Evaluation-AI-Security/Day-16-LLM-Agent-Evaluation-AI-Security
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	2026-11-28T13:27:56.9845012Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	2026-11-28T13:27:56.9887668Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	2026-11-28T13:27:57.0336393Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	2026-11-28T13:27:57.0352784Z http.https://github.com/.extraheader
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	2026-11-28T13:27:57.0380297Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	2026-11-28T13:27:57.0517433Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	2026-11-28T13:27:57.0779669Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Deterministic eval + security regression (no API key)	Post Run actions/checkout@v4	2026-11-28T13:27:57.0817800Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Deterministic eval + security regression (no API key)	Complete job	﻿2026-11-28T13:27:57.1202099Z Cleaning up orphan processes
+Deterministic eval + security regression (no API key)	Complete job	2026-11-28T13:27:57.1460171Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4, astral-sh/setup-uv@v6. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

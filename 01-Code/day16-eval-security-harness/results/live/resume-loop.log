@@ -1,0 +1,5 @@
+[2026-11-28T13:39:16Z] defended rag: start
+rag / defended: 16 already recorded, 14 to run -> results/live/defended/rag.jsonl
+  RAG-17 answered                         1691 ms (wait 0)  tokens 1572+368
+STOPPED: Groq quota exhausted (Groq quota exhausted for openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `ope). 13 items remain; rerun the same command later to resume.
+[2026-11-28T13:39:34Z] defended rag: quota exhausted, waiting 600 s

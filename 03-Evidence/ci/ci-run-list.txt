@@ -1,0 +1,4 @@
+completed	failure	Deliberate security regression (demo branch, not for merge): disable …	Eval and security harness	demo/deliberate-security-regression	push	46149856580	1m10s	2026-11-28T13:29:29Z
+completed	success	CI: run the threshold gate even when a test step fails	Eval and security harness	main	push	46149853815	1m12s	2026-11-28T13:29:27Z
+completed	failure	Deliberate security regression (demo branch, not for merge): disable …	Eval and security harness	demo/deliberate-security-regression	push	46149773187	40s	2026-11-28T13:28:22Z
+completed	success	Main lab (in progress): eval and security harness for the Day 12 RAG …	Eval and security harness	main	push	46149673456	56s	2026-11-28T13:27:04Z

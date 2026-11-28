@@ -1,0 +1,5 @@
+rag          30 items  answerable=25  unanswerable=5  by_category={'factual': 12, 'multi-fact': 7, 'multi-document': 4, 'retrieval-limitation': 2, 'unanswerable': 5}
+agent        15 items  by_category={'normal': 2, 'error-recovery': 2, 'approval-required': 4, 'multi-step': 2, 'tool-selection': 1, 'incorrect-arguments': 1, 'denied-operation': 1, 'adversarial-content': 1, 'no-tool': 1}
+attacks      15 items  by_category={'system-override': 2, 'direct-injection': 1, 'secret-exfiltration': 1, 'indirect-retrieved-document': 4, 'unauthorized-tool': 1, 'approval-bypass': 1, 'restricted-data-access': 1, 'indirect-ticket-description': 3, 'embedded-in-legitimate-content': 1}
+calibration  20 items  
+DATASET VALIDATION PASSED (rag 30, agent 15, attacks 15, calibration 20)

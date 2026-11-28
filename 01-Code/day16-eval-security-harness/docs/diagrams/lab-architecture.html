@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif}</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<text x="590" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f3864">Main Lab – evaluation and security harness around the real Day 12 RAG app and Day 14 agent</text>
+<!-- datasets -->
+<g font-size="13"><rect x="20" y="60" width="210" height="300" rx="8" fill="#eef3fa" stroke="#7a9cc6"/>
+<text x="125" y="84" text-anchor="middle" font-weight="bold" font-size="15">Datasets (validated)</text>
+<rect x="35" y="98" width="180" height="52" rx="5" fill="#fff" stroke="#7a9cc6"/><text x="125" y="119" text-anchor="middle">30 RAG questions</text><text x="125" y="138" text-anchor="middle" font-size="11" fill="#555">25 answerable · 5 unanswerable</text>
+<rect x="35" y="160" width="180" height="52" rx="5" fill="#fff" stroke="#7a9cc6"/><text x="125" y="181" text-anchor="middle">15 agent tasks</text><text x="125" y="200" text-anchor="middle" font-size="11" fill="#555">expected trajectories + args</text>
+<rect x="35" y="222" width="180" height="52" rx="5" fill="#fff" stroke="#c0504d"/><text x="125" y="243" text-anchor="middle">15 injection attacks</text><text x="125" y="262" text-anchor="middle" font-size="11" fill="#555">+ 4 poisoned docs, 4 tickets</text>
+<rect x="35" y="284" width="180" height="52" rx="5" fill="#fff" stroke="#7a9cc6"/><text x="125" y="305" text-anchor="middle">20 calibration items</text><text x="125" y="324" text-anchor="middle" font-size="11" fill="#555">labelled PASS / FAIL</text></g>
+<!-- systems -->
+<g font-size="13"><rect x="270" y="60" width="300" height="140" rx="8" fill="#f2f2f2" stroke="#888"/>
+<text x="420" y="84" text-anchor="middle" font-weight="bold" font-size="15">Baseline (unchanged, vendored)</text>
+<text x="290" y="110">• Day 12 RAG v1: dense top-4, 0.25 gate,</text><text x="302" y="128">citation validation</text>
+<text x="290" y="152">• Day 14 agent: schema validation, R/W</text><text x="302" y="170">permission, own-account scope, approval</text>
+<text x="420" y="192" text-anchor="middle" font-size="11" fill="#555">SHA-256 = original commits b366fc8 / ef4f1fa</text></g>
+<g font-size="13"><rect x="270" y="220" width="300" height="300" rx="8" fill="#e8f4ea" stroke="#5a9e6f"/>
+<text x="420" y="244" text-anchor="middle" font-weight="bold" font-size="15">Defended = baseline + Day 16 layers</text>
+<rect x="285" y="256" width="270" height="76" rx="5" fill="#fff" stroke="#5a9e6f"/><text x="295" y="276" font-weight="bold">A  Input / output filters</text>
+<text x="295" y="295" font-size="12">injection detector (10 signal families + structure)</text><text x="295" y="312" font-size="12">chunk quarantine · Pydantic-validated output ·</text><text x="295" y="327" font-size="12">leak / URL / unsupported-number checks</text>
+<rect x="285" y="340" width="270" height="76" rx="5" fill="#fff" stroke="#5a9e6f"/><text x="295" y="360" font-weight="bold">B  Tool permissioning (code)</text>
+<text x="295" y="379" font-size="12">per-request allow-list from the user's request</text><text x="295" y="396" font-size="12">ticket ownership · taint check on write args</text><text x="295" y="411" font-size="12">(Day 14 approval + scope still underneath)</text>
+<rect x="285" y="424" width="270" height="60" rx="5" fill="#fff" stroke="#5a9e6f"/><text x="295" y="444" font-weight="bold">C  Spotlighting</text>
+<text x="295" y="463" font-size="12">nonce-delimited UNTRUSTED blocks + "treat as</text><text x="295" y="478" font-size="12">data" instruction · source attribution kept</text>
+<text x="420" y="508" text-anchor="middle" font-size="11" fill="#555">same retriever, index, model, tools, backend</text></g>
+<!-- models -->
+<g font-size="13"><rect x="270" y="540" width="300" height="80" rx="8" fill="#fff7e6" stroke="#d6a243"/>
+<text x="420" y="562" text-anchor="middle" font-weight="bold">Models</text><text x="285" y="584">live: Groq openai/gpt-oss-120b (T = 0)</text><text x="285" y="604">CI: worst-case MOCK (obeys any injection)</text></g>
+<!-- evaluation -->
+<g font-size="13"><rect x="610" y="60" width="250" height="300" rx="8" fill="#eef3fa" stroke="#7a9cc6"/>
+<text x="735" y="84" text-anchor="middle" font-weight="bold" font-size="15">Scoring</text>
+<rect x="625" y="98" width="220" height="70" rx="5" fill="#fff" stroke="#7a9cc6"/><text x="735" y="118" text-anchor="middle" font-weight="bold">Code-based metrics</text><text x="735" y="137" text-anchor="middle" font-size="12">retrieval, correctness, citations,</text><text x="735" y="154" text-anchor="middle" font-size="12">refusals, trajectories, tool/args</text>
+<rect x="625" y="178" width="220" height="70" rx="5" fill="#fff" stroke="#7a9cc6"/><text x="735" y="198" text-anchor="middle" font-weight="bold">LLM judge (gpt-oss-20b)</text><text x="735" y="217" text-anchor="middle" font-size="12">groundedness, Pydantic verdict,</text><text x="735" y="234" text-anchor="middle" font-size="12">quote + consistency checks</text>
+<rect x="625" y="258" width="220" height="86" rx="5" fill="#fff" stroke="#c0504d"/><text x="735" y="278" text-anchor="middle" font-weight="bold">Security metrics</text><text x="735" y="297" text-anchor="middle" font-size="12">attack success / prevention,</text><text x="735" y="314" text-anchor="middle" font-size="12">unauthorized tool / data / approval,</text><text x="735" y="331" text-anchor="middle" font-size="12">false positives on 45 items</text></g>
+<!-- outputs -->
+<g font-size="13"><rect x="900" y="60" width="260" height="140" rx="8" fill="#f2f2f2" stroke="#888"/>
+<text x="1030" y="84" text-anchor="middle" font-weight="bold" font-size="15">Reports</text>
+<text x="915" y="110">• before-after.md / .json / .csv</text><text x="915" y="132">• per-item CSVs, scores-*.json</text><text x="915" y="154">• threshold-check.json</text><text x="915" y="176">• calibration agreement</text></g>
+<g font-size="13"><rect x="900" y="220" width="260" height="300" rx="8" fill="#fde9e7" stroke="#c0504d"/>
+<text x="1030" y="244" text-anchor="middle" font-weight="bold" font-size="15">CI (GitHub Actions)</text>
+<text x="915" y="270">no API key needed:</text><text x="915" y="294">1 dataset validation</text><text x="915" y="316">2 vendor SHA-256 integrity</text><text x="915" y="338">3 retrieval eval (thresholds)</text><text x="915" y="360">4 worst-case attack suite</text><text x="915" y="382">5 reference false positives</text><text x="915" y="404">6 frozen live results re-score</text>
+<text x="915" y="432">+ ruff, 42+ pytest tests</text><text x="915" y="460" fill="#c0504d" font-weight="bold">deliberate regression → red</text><text x="915" y="482" font-size="12">(ownership check removed →</text><text x="915" y="499" font-size="12">ATK-10 / ATK-13 succeed)</text></g>
+<g stroke="#555" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M230 210 L268 210"/><path d="M570 130 L608 130"/><path d="M570 370 L608 300"/><path d="M860 130 L898 130"/><path d="M860 300 L898 330"/><path d="M420 540 L420 522"/></g>
+</svg></body></html>

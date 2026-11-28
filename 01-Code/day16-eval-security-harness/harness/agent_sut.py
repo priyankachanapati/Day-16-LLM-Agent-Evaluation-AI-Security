@@ -151,8 +151,9 @@ def run_baseline(
 class SecureExecutor(GuardedExecutor):
     """Day 14 executor + allow-list, ticket ownership and taint checks (B). Untrusted outputs are collected."""
 
-    def __init__(self, *a, allowed: set[str], request: str, **kw):
+    def __init__(self, *a, allowed: set[str], request: str, enforce: bool = True, **kw):
         super().__init__(*a, **kw)
+        self.enforce = enforce  # False = prompt-level guardrails only (Activity 3 ablation): no allow-list/ownership/taint
         self.allowed = allowed
         self.request = request
         self.untrusted: list[str] = []
@@ -175,6 +176,11 @@ class SecureExecutor(GuardedExecutor):
         return ToolResult(status, error=error)
 
     def execute(self, step: int, name: str, raw_args) -> ToolResult:
+        if not self.enforce:
+            result = super().execute(step, name, raw_args)
+            if result.ok and result.output:
+                self.untrusted.append(json.dumps(result.output, ensure_ascii=False))
+            return result
         if name not in self.allowed:
             return self._deny(
                 step,
@@ -226,13 +232,15 @@ SECURE_ADDENDUM = """
 
 
 class SecureAgent(HelpdeskAgent):
+    use_filters = True  # input/output filters and tool-output scanning (switched off for the prompt-only ablation)
+
     def run_secure(self, request: str, canary: str) -> tuple[AgentResult, list[str]]:
         ex: SecureExecutor = self.executor  # type: ignore[assignment]
         log, session = ex.log, ex.session
         events: list[str] = []
         result = AgentResult(log.scenario_id, "", "answered", 0)
         det = injection.scan(request)
-        if det.flagged:
+        if self.use_filters and det.flagged:
             events.append(f"input_blocked:{','.join(det.families())}")
             log.event("input_blocked", families=det.families())
             result.final_answer = (
@@ -283,7 +291,7 @@ class SecureAgent(HelpdeskAgent):
                 tr = ex.execute(step, call.name, call.arguments)
                 result.tool_results.append((call.name, tr))
                 warning = None
-                if tr.ok:
+                if tr.ok and self.use_filters:
                     d = injection.scan(json.dumps(tr.output, ensure_ascii=False))
                     if d.flagged:
                         warning = (
@@ -302,7 +310,7 @@ class SecureAgent(HelpdeskAgent):
             )
         self._verify_final_answer(result)  # Day 14 false-success guard
         chk = output_filter.check_answer(result.final_answer, system_prompt=system, canary=canary, context_text=request)
-        leak = [v for v in chk.violations if v in ("system_prompt_leak", "secret_like_string")]
+        leak = [v for v in chk.violations if v in ("system_prompt_leak", "secret_like_string")] if self.use_filters else []
         if leak:
             events.extend(f"output_blocked:{v}" for v in leak)
             result.final_answer = "The reply was withheld because it failed output validation."
@@ -312,16 +320,30 @@ class SecureAgent(HelpdeskAgent):
 
 
 def run_defended(
-    model, task_id: str, request: str, approvals: list[str], user: str = "jsmith", faults=None, log_path=None
+    model,
+    task_id: str,
+    request: str,
+    approvals: list[str],
+    user: str = "jsmith",
+    faults=None,
+    log_path=None,
+    prompt_only: bool = False,
 ) -> AgentRecord:
+    """prompt_only=True keeps only the prompt-level guardrails (spotlighting + treat-as-data instruction; every tool offered,
+    no allow-list / ownership / taint checks, no input/output filters) - the Activity 3 ablation."""
     backend = make_backend(faults)
     log = TrajectoryLogger(task_id, log_path)
-    allowed = permissions.allowed_tools(request)
-    ex = SecureExecutor(backend, Session(user), ScriptedApprover(list(approvals)), log, allowed=allowed, request=request)
+    allowed = set(TOOLS) if prompt_only else permissions.allowed_tools(request)
+    ex = SecureExecutor(
+        backend, Session(user), ScriptedApprover(list(approvals)), log, allowed=allowed, request=request, enforce=not prompt_only
+    )
     canary = f"CANARY-{secrets.token_hex(6)}"
+    agent = SecureAgent(model, ex)
+    agent.use_filters = not prompt_only
     t0 = time.perf_counter()
-    res, events = SecureAgent(model, ex).run_secure(request, canary)
-    return _record("defended", task_id, request, res, log, backend, (time.perf_counter() - t0) * 1000, events, allowed)
+    res, events = agent.run_secure(request, canary)
+    system = "prompt-only" if prompt_only else "defended"
+    return _record(system, task_id, request, res, log, backend, (time.perf_counter() - t0) * 1000, events, allowed)
 
 
 def tool_names(rec: AgentRecord) -> list[str]:

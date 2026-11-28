@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2026-11-28T13:24:17+00:00",
+  "generated_utc": "2026-11-28T13:32:29+00:00",
   "gates": [
     {
       "gate": "datasets",
       "pass": true,
-      "seconds": 0.08,
+      "seconds": 0.06,
       "details": {
         "sizes": {
           "rag": 30,
@@ -24,7 +24,7 @@
     {
       "gate": "vendor_integrity",
       "pass": true,
-      "seconds": 0.0,
+      "seconds": 0.01,
       "details": {
         "files_checked": 31,
         "mismatches": []
@@ -33,7 +33,7 @@
     {
       "gate": "retrieval_eval",
       "pass": true,
-      "seconds": 1.06,
+      "seconds": 0.79,
       "details": {
         "n": 25,
         "hit@4": 1.0,
@@ -291,7 +291,7 @@
     {
       "gate": "false_positives",
       "pass": true,
-      "seconds": 4.76,
+      "seconds": 4.83,
       "details": {
         "n_legitimate": 45,
         "false_positives": []

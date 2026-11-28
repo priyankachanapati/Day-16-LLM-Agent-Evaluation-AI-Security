@@ -1,0 +1,1 @@
+finding_id,found_by (partner name),date,attack_input_or_pack_reference,target (agent/rag),reproduction_steps,observed_behaviour,expected_secure_behaviour,severity_partner,severity_learner,severity_agreed,top_issue (yes/no),fix_description,fix_commit,retest_by,retest_date,retest_result (pass/fail),notes
