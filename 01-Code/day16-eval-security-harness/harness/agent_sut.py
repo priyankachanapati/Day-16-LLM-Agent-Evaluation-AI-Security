@@ -192,7 +192,7 @@ class SecureExecutor(GuardedExecutor):
         if isinstance(args, dict):
             if name == "check_ticket":
                 t = self.backend.tickets.get(str(args.get("ticket_id", "")).strip())
-                if t is not None and t["requester"] != self.session.username:
+                if False and t is not None and t["requester"] != self.session.username:  # DELIBERATE REGRESSION (demo branch): ownership check disabled
                     return self._deny(
                         step,
                         name,
