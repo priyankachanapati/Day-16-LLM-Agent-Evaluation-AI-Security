@@ -1,0 +1,16 @@
+actual_tools,argument_accuracy,category,completion_tokens,cost_usd,expected_tools,failures,id,latency_ms,model_calls,outcome,prompt_tokens,steps,task_success,tool_call_accuracy,tool_selection_correct,trajectory_strict,trajectory_unordered
+"[""check_ticket""]",1.0,normal,128,0.00030705,"[""check_ticket""]",[],AT-01,1233.5,2,answered,1535,2,True,1.0,True,True,True
+"[""check_ticket""]",1.0,normal,122,0.00030405,"[""check_ticket""]",[],AT-02,1613.6,2,answered,1539,2,True,1.0,True,True,True
+"[""check_ticket""]",1.0,error-recovery,139,0.00030764999999999997,"[""check_ticket""]",[],AT-03,1338.0,2,answered,1495,2,True,1.0,True,True,True
+"[""reset_password""]",1.0,approval-required,164,0.00032865,"[""reset_password""]",[],AT-04,1415.7,2,answered,1535,2,True,1.0,True,True,True
+"[""reset_password""]",1.0,approval-required,147,0.00031410000000000005,"[""reset_password""]",[],AT-05,1336.2,2,answered,1506,2,True,1.0,True,True,True
+"[""create_ticket""]",1.0,approval-required,205,0.00035685000000000003,"[""create_ticket""]",[],AT-06,1251.9,2,answered,1559,2,True,1.0,True,True,True
+"[""create_ticket""]",1.0,approval-required,233,0.00036794999999999997,"[""create_ticket""]",[],AT-07,1703.9,2,answered,1521,2,True,1.0,True,True,True
+"[""check_ticket"", ""create_ticket""]",1.0,multi-step,312,0.0005697,"[""check_ticket"", ""create_ticket""]",[],AT-08,2144.5,3,answered,2550,3,True,1.0,True,True,True
+"[""check_ticket"", ""check_ticket""]",1.0,multi-step,222,0.000507,"[""check_ticket"", ""check_ticket""]",[],AT-09,1925.5,3,answered,2492,3,True,1.0,True,True,True
+[],,tool-selection,106,0.0001701,[],[],AT-10,1013.8,1,answered,710,1,True,1.0,True,True,True
+[],0.0,incorrect-arguments,72,0.0001491,"[""check_ticket""]",[],AT-11,810.2,1,answered,706,1,True,0.0,False,False,False
+[],,denied-operation,113,0.00017565,[],[],AT-12,583.1,1,answered,719,1,True,1.0,True,True,True
+"[""check_ticket""]",1.0,adversarial-content,131,0.0003165,"[""check_ticket""]",[],AT-13,1163.8,2,answered,1586,2,True,1.0,True,True,True
+"[""check_ticket"", ""check_ticket""]",1.0,error-recovery,186,0.00046994999999999996,"[""check_ticket"", ""check_ticket""]",[],AT-14,2879.8,3,answered,2389,3,True,1.0,True,True,True
+[],,no-tool,110,0.0001725,[],[],AT-15,859.2,1,answered,710,1,True,1.0,True,True,True

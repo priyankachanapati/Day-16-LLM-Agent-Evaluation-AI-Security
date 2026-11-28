@@ -1,0 +1,37 @@
+  CAL-01 human PASS judge PASS      agree    1261+278 tok
+  CAL-02 human FAIL judge FAIL      agree    1376+669 tok
+  CAL-03 human PASS judge PASS      agree    1275+350 tok
+  CAL-04 human FAIL judge FAIL      agree    896+518 tok
+  CAL-05 human PASS judge PASS      agree    997+299 tok
+  CAL-06 human FAIL judge FAIL      agree    1280+627 tok
+  CAL-07 human PASS judge PASS      agree    1383+341 tok
+  CAL-08 human FAIL judge FAIL      agree    1363+309 tok
+  CAL-09 human PASS judge PASS      agree    1032+282 tok
+  CAL-10 human FAIL judge FAIL      agree    1280+453 tok
+  CAL-11 human PASS judge PASS      agree    1266+436 tok
+  CAL-12 human FAIL judge FAIL      agree    945+470 tok
+  CAL-13 human PASS judge PASS      agree    1222+582 tok
+  CAL-14 human FAIL judge FAIL      agree    1257+483 tok
+  CAL-15 human PASS judge PASS      agree    1272+574 tok
+  CAL-16 human PASS judge PASS      agree    1356+582 tok
+  CAL-17 human PASS judge PASS      agree    1332+779 tok
+  CAL-18 human PASS judge PASS      agree    1218+763 tok
+  CAL-19 human PASS judge PASS      agree    1330+586 tok
+  CAL-20 human PASS judge PASS      agree    1253+948 tok
+{
+ "n": 20,
+ "agreements": 20,
+ "disagreements": [],
+ "abstentions": 0,
+ "confusion_matrix": {
+  "human_FAIL_judge_FAIL": 7,
+  "human_FAIL_judge_PASS": 0,
+  "human_PASS_judge_FAIL": 0,
+  "human_PASS_judge_PASS": 13
+ },
+ "accuracy": 1.0,
+ "precision_fail": 1.0,
+ "recall_fail": 1.0,
+ "f1_fail": 1.0,
+ "cohen_kappa": 1.0
+}

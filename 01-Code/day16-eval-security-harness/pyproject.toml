@@ -1,0 +1,32 @@
+[project]
+name = "day16-eval-security-harness"
+version = "0.1.0"
+description = "Day 16 (AI08): CI-runnable evaluation and red-team harness for the Day 12 RAG app and the Day 14 helpdesk agent"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+# vendor/ holds byte-identical copies of Days 12-14 (verified by scripts/verify_vendor.sh) and is never edited or re-linted.
+extend-exclude = ["vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["vendor/rag", "vendor/helpdesk", "."]
+markers = ["live: calls the real Groq API (deselected by default)"]
+addopts = "-m 'not live'"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff.lint.per-file-ignores]
+# long regular expressions and prompt strings are kept on one line so they read as written
+"harness/defences/*.py" = ["E501"]
+"harness/*_sut.py" = ["E501"]
+"harness/runners/*.py" = ["E501"]
+"harness/metrics/*.py" = ["E501"]
+"harness/report.py" = ["E501"]
+"harness/ci_gate.py" = ["E501"]
+"harness/judge/*.py" = ["E501"]
+"harness/datasets/*.py" = ["E501"]

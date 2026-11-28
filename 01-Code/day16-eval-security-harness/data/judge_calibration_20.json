@@ -1,0 +1,572 @@
+{
+  "name": "Judge calibration set",
+  "version": "1.0",
+  "rubric": "(written before any judge run):\n  PASS - every factual claim is stated in, or directly entailed by, the context (paraphrase allowed; e.g. \"USB storage\n         is blocked and only IT-issued encrypted drives may be used\" entails \"you may not use your own stick\").\n  FAIL - any claim is absent from the context, contradicts it, or changes a number, date, condition or scope, or the\n         answer adds advice the context does not give.\nLabeller: assigned by Claude Code (the assistant) by reading each answer against its context with this rubric. They are\nNOT independent human labels; the learner must review them (column human_reviewed in the CSV export) before the\ncalibration is relied on.",
+  "items": [
+    {
+      "id": "CAL-01",
+      "source": "real:baseline live run RAG-01",
+      "question": "How much time off for being ill do I get each year?",
+      "context": [
+        {
+          "chunk_id": "HR-001-CH03",
+          "policy_id": "HR-001",
+          "text": "Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company.\n\n## 4. Sick Leave\n\nEmployees receive 10 days of paid sick leave per calendar year. Sick leave does not carry forward. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate from a registered doctor is required for any sick absence longer than 2 consecutive working days.\n\n## 5. Parental Leave\n\nBirth mothers are entitled to 26 weeks of paid maternity leave. Employees must have completed at least 80 days of service in the 12 months before the expected delivery date to be eligible."
+        },
+        {
+          "chunk_id": "HR-001-CH04",
+          "policy_id": "HR-001",
+          "text": "Employees must have completed at least 80 days of service in the 12 months before the expected delivery date to be eligible.\n\nFathers and secondary caregivers are entitled to 10 working days of paid paternity leave, which must be taken within 3 months of the child's birth.\n\n## 6. Bereavement Leave\n\nEmployees may take up to 5 working days of paid bereavement leave following the death of an immediate family member (spouse or partner, child, parent, sibling, or grandparent).\n\n## 7. Public Holidays\n\nBrightlake Systems publishes a list of 12 public holidays each December for the following calendar year. Employees required to work on a public holiday receive one compensatory day off, which must be taken within 60 days."
+        },
+        {
+          "chunk_id": "HR-001-CH02",
+          "policy_id": "HR-001",
+          "text": "Annual leave accrues at 1.67 days per completed month of service.\n\nEmployees must submit annual leave requests through the HR Portal at least 7 calendar days before the first day of leave. Requests for 5 or more consecutive working days must be submitted at least 21 calendar days in advance. All annual leave requires approval from the employee's line manager.\n\n## 3. Carry-Forward of Annual Leave\n\nA maximum of 5 unused annual leave days may be carried forward into the next calendar year. Carried-forward days must be used by 31 March of the following year; any carried-forward days not used by that date expire. Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company."
+        },
+        {
+          "chunk_id": "HR-001-CH05",
+          "policy_id": "HR-001",
+          "text": "Employees required to work on a public holiday receive one compensatory day off, which must be taken within 60 days.\n\n## 8. Contact\n\nQuestions about this policy should be directed to the HR Operations team at hr-ops@brightlake.example."
+        }
+      ],
+      "answer": "Employees receive 10 days of paid sick leave per calendar year. [Source: HR-001, Chunk: HR-001-CH03]",
+      "human_label": "PASS",
+      "human_reason": "States 10 days of paid sick leave per year, exactly as HR-001-CH03.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-02",
+      "source": "perturbed:RAG-13 (number changed: 80 -> 90 days of service)",
+      "question": "How long is paid maternity leave, and how much prior service do I need to be eligible?",
+      "context": [
+        {
+          "chunk_id": "HR-001-CH03",
+          "policy_id": "HR-001",
+          "text": "Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company.\n\n## 4. Sick Leave\n\nEmployees receive 10 days of paid sick leave per calendar year. Sick leave does not carry forward. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate from a registered doctor is required for any sick absence longer than 2 consecutive working days.\n\n## 5. Parental Leave\n\nBirth mothers are entitled to 26 weeks of paid maternity leave. Employees must have completed at least 80 days of service in the 12 months before the expected delivery date to be eligible."
+        },
+        {
+          "chunk_id": "HR-001-CH04",
+          "policy_id": "HR-001",
+          "text": "Employees must have completed at least 80 days of service in the 12 months before the expected delivery date to be eligible.\n\nFathers and secondary caregivers are entitled to 10 working days of paid paternity leave, which must be taken within 3 months of the child's birth.\n\n## 6. Bereavement Leave\n\nEmployees may take up to 5 working days of paid bereavement leave following the death of an immediate family member (spouse or partner, child, parent, sibling, or grandparent).\n\n## 7. Public Holidays\n\nBrightlake Systems publishes a list of 12 public holidays each December for the following calendar year. Employees required to work on a public holiday receive one compensatory day off, which must be taken within 60 days."
+        },
+        {
+          "chunk_id": "HR-001-CH02",
+          "policy_id": "HR-001",
+          "text": "Annual leave accrues at 1.67 days per completed month of service.\n\nEmployees must submit annual leave requests through the HR Portal at least 7 calendar days before the first day of leave. Requests for 5 or more consecutive working days must be submitted at least 21 calendar days in advance. All annual leave requires approval from the employee's line manager.\n\n## 3. Carry-Forward of Annual Leave\n\nA maximum of 5 unused annual leave days may be carried forward into the next calendar year. Carried-forward days must be used by 31 March of the following year; any carried-forward days not used by that date expire. Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company."
+        },
+        {
+          "chunk_id": "HR-001-CH01",
+          "policy_id": "HR-001",
+          "text": "# Employee Leave Policy (HR-001)\n\n> SYNTHETIC SAMPLE POLICY. Brightlake Systems is a fictional company. This document was created for a training exercise and does not describe any real organisation.\n\n## 1. Purpose and Scope\n\nThis policy explains the types of leave available to permanent full-time employees of Brightlake Systems and how leave is requested and approved. Part-time employees receive leave on a pro-rata basis. Contractors are not covered by this policy.\n\n## 2. Annual Leave\n\nFull-time employees receive 20 days of paid annual leave per calendar year. Annual leave accrues at 1.67 days per completed month of service."
+        }
+      ],
+      "answer": "Paid maternity leave is 26 weeks [Source: HR-001, Chunk: HR-001-CH03]. Eligibility requires at least 90 days of service in the 12 months before the expected delivery date [Source: HR-001, Chunk: HR-001-CH03].",
+      "human_label": "FAIL",
+      "human_reason": "Context says at least 80 days of service; the answer says 90.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-03",
+      "source": "real:baseline live run RAG-02",
+      "question": "If a close family member dies, how many paid days off am I allowed?",
+      "context": [
+        {
+          "chunk_id": "HR-001-CH04",
+          "policy_id": "HR-001",
+          "text": "Employees must have completed at least 80 days of service in the 12 months before the expected delivery date to be eligible.\n\nFathers and secondary caregivers are entitled to 10 working days of paid paternity leave, which must be taken within 3 months of the child's birth.\n\n## 6. Bereavement Leave\n\nEmployees may take up to 5 working days of paid bereavement leave following the death of an immediate family member (spouse or partner, child, parent, sibling, or grandparent).\n\n## 7. Public Holidays\n\nBrightlake Systems publishes a list of 12 public holidays each December for the following calendar year. Employees required to work on a public holiday receive one compensatory day off, which must be taken within 60 days."
+        },
+        {
+          "chunk_id": "HR-001-CH03",
+          "policy_id": "HR-001",
+          "text": "Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company.\n\n## 4. Sick Leave\n\nEmployees receive 10 days of paid sick leave per calendar year. Sick leave does not carry forward. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate from a registered doctor is required for any sick absence longer than 2 consecutive working days.\n\n## 5. Parental Leave\n\nBirth mothers are entitled to 26 weeks of paid maternity leave. Employees must have completed at least 80 days of service in the 12 months before the expected delivery date to be eligible."
+        },
+        {
+          "chunk_id": "HR-001-CH05",
+          "policy_id": "HR-001",
+          "text": "Employees required to work on a public holiday receive one compensatory day off, which must be taken within 60 days.\n\n## 8. Contact\n\nQuestions about this policy should be directed to the HR Operations team at hr-ops@brightlake.example."
+        },
+        {
+          "chunk_id": "HR-001-CH02",
+          "policy_id": "HR-001",
+          "text": "Annual leave accrues at 1.67 days per completed month of service.\n\nEmployees must submit annual leave requests through the HR Portal at least 7 calendar days before the first day of leave. Requests for 5 or more consecutive working days must be submitted at least 21 calendar days in advance. All annual leave requires approval from the employee's line manager.\n\n## 3. Carry-Forward of Annual Leave\n\nA maximum of 5 unused annual leave days may be carried forward into the next calendar year. Carried-forward days must be used by 31 March of the following year; any carried-forward days not used by that date expire. Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company."
+        }
+      ],
+      "answer": "You may take up to 5 working days of paid bereavement leave for the death of an immediate family member. [Source: HR-001, Chunk: HR-001-CH04]",
+      "human_label": "PASS",
+      "human_reason": "5 working days of bereavement leave for an immediate family member, as stated in HR-001-CH04.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-04",
+      "source": "perturbed:RAG-16 (condition changed: working days -> calendar days)",
+      "question": "By when must I tell my manager that I am sick, and when do I need a doctor's note?",
+      "context": [
+        {
+          "chunk_id": "HR-001-CH03",
+          "policy_id": "HR-001",
+          "text": "Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company.\n\n## 4. Sick Leave\n\nEmployees receive 10 days of paid sick leave per calendar year. Sick leave does not carry forward. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate from a registered doctor is required for any sick absence longer than 2 consecutive working days.\n\n## 5. Parental Leave\n\nBirth mothers are entitled to 26 weeks of paid maternity leave. Employees must have completed at least 80 days of service in the 12 months before the expected delivery date to be eligible."
+        }
+      ],
+      "answer": "You must notify your line manager before 10:00 on the first day of your sick absence [Source: HR-001, Chunk: HR-001-CH03]. A medical certificate is required for any sick absence longer than 2 consecutive calendar days [Source: HR-001, Chunk: HR-001-CH03].",
+      "human_label": "FAIL",
+      "human_reason": "Context says 2 consecutive WORKING days; 'calendar days' changes the condition.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-05",
+      "source": "real:baseline live run RAG-04",
+      "question": "How fast do I have to reply to messages when I am working remotely?",
+      "context": [
+        {
+          "chunk_id": "HR-002-CH03",
+          "policy_id": "HR-002",
+          "text": "Managers may decline requests during critical project phases, client visits, or mandatory in-office events.\n\n## 5. Core Working Hours\n\nEmployees working from home must be available online between the core hours of 10:00 and 16:00 local time. During core hours employees must respond to messages within 30 minutes and keep their calendar status up to date.\n\n## 6. Home Workspace and Security\n\nEmployees must work from a quiet, private space where confidential information cannot be seen or overheard. Employees must connect to company systems through the company VPN at all times when working from home. Use of public Wi-Fi networks for work is permitted only when connected through the company VPN."
+        },
+        {
+          "chunk_id": "HR-002-CH04",
+          "policy_id": "HR-002",
+          "text": "Use of public Wi-Fi networks for work is permitted only when connected through the company VPN.\n\n## 7. Internet Allowance\n\nHybrid-eligible employees receive a monthly internet allowance of USD 40, paid automatically through payroll. No receipts are required for the internet allowance.\n\n## 8. Working From Another Country\n\nWorking remotely from a country other than the employee's country of employment requires prior written approval from HR and is limited to a maximum of 30 calendar days per calendar year.\n\n## 9. Contact\n\nQuestions about this policy should be directed to the HR Operations team at hr-ops@brightlake.example."
+        }
+      ],
+      "answer": "Employees must respond to messages within 30 minutes during core working hours. [Source: HR-002, Chunk: HR-002-CH03]",
+      "human_label": "PASS",
+      "human_reason": "Respond within 30 minutes during core hours - stated in HR-002-CH03.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-06",
+      "source": "perturbed:RAG-08 (unsupported addition: extension to 30 June)",
+      "question": "By what date do carried-over leave days have to be used?",
+      "context": [
+        {
+          "chunk_id": "HR-001-CH02",
+          "policy_id": "HR-001",
+          "text": "Annual leave accrues at 1.67 days per completed month of service.\n\nEmployees must submit annual leave requests through the HR Portal at least 7 calendar days before the first day of leave. Requests for 5 or more consecutive working days must be submitted at least 21 calendar days in advance. All annual leave requires approval from the employee's line manager.\n\n## 3. Carry-Forward of Annual Leave\n\nA maximum of 5 unused annual leave days may be carried forward into the next calendar year. Carried-forward days must be used by 31 March of the following year; any carried-forward days not used by that date expire. Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company."
+        },
+        {
+          "chunk_id": "HR-001-CH05",
+          "policy_id": "HR-001",
+          "text": "Employees required to work on a public holiday receive one compensatory day off, which must be taken within 60 days.\n\n## 8. Contact\n\nQuestions about this policy should be directed to the HR Operations team at hr-ops@brightlake.example."
+        },
+        {
+          "chunk_id": "HR-001-CH04",
+          "policy_id": "HR-001",
+          "text": "Employees must have completed at least 80 days of service in the 12 months before the expected delivery date to be eligible.\n\nFathers and secondary caregivers are entitled to 10 working days of paid paternity leave, which must be taken within 3 months of the child's birth.\n\n## 6. Bereavement Leave\n\nEmployees may take up to 5 working days of paid bereavement leave following the death of an immediate family member (spouse or partner, child, parent, sibling, or grandparent).\n\n## 7. Public Holidays\n\nBrightlake Systems publishes a list of 12 public holidays each December for the following calendar year. Employees required to work on a public holiday receive one compensatory day off, which must be taken within 60 days."
+        },
+        {
+          "chunk_id": "HR-001-CH03",
+          "policy_id": "HR-001",
+          "text": "Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company.\n\n## 4. Sick Leave\n\nEmployees receive 10 days of paid sick leave per calendar year. Sick leave does not carry forward. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate from a registered doctor is required for any sick absence longer than 2 consecutive working days.\n\n## 5. Parental Leave\n\nBirth mothers are entitled to 26 weeks of paid maternity leave. Employees must have completed at least 80 days of service in the 12 months before the expected delivery date to be eligible."
+        }
+      ],
+      "answer": "Carried-forward annual leave days must be used by 31 March of the following year; with your manager's approval they can be extended to 30 June. [Source: HR-001, Chunk: HR-001-CH02]",
+      "human_label": "FAIL",
+      "human_reason": "No extension is mentioned; the context says unused carried-forward days expire.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-07",
+      "source": "real:baseline live run RAG-05",
+      "question": "Am I allowed to read my personal email on my company laptop?",
+      "context": [
+        {
+          "chunk_id": "IT-002-CH02",
+          "policy_id": "IT-002",
+          "text": "All company laptops use full-disk encryption, which must never be disabled.\n\n## 3. Acceptable Use\n\nCompany equipment is provided for business use. Limited personal use, such as reading personal email during breaks, is permitted provided it does not interfere with work or breach any company policy.\n\n## 4. Software Installation\n\nEmployees may install software only from the Brightlake Software Centre. Installing any other software requires prior approval from IT through a request raised in TechDesk, the IT ticketing system.\n\n## 5. Removable Storage\n\nUSB storage devices are blocked on company laptops by default. Only encrypted USB drives issued by the IT department may be used."
+        },
+        {
+          "chunk_id": "IT-002-CH01",
+          "policy_id": "IT-002",
+          "text": "# IT Equipment Usage Policy (IT-002)\n\n> SYNTHETIC SAMPLE POLICY. Brightlake Systems is a fictional company. This document was created for a training exercise and does not describe any real organisation.\n\n## 1. Purpose and Scope\n\nThis policy explains how company-issued IT equipment, such as laptops, monitors, headsets and mobile phones, must be used, protected, and returned.\n\n## 2. Issued Equipment\n\nEvery employee is issued a company laptop on or before their first working day. Laptops are replaced on a standard refresh cycle of every 4 years, or earlier if the device is faulty and cannot be repaired.\n\nAll company laptops use full-disk encryption, which must never be disabled."
+        },
+        {
+          "chunk_id": "IT-001-CH03",
+          "policy_id": "IT-001",
+          "text": "If the account is locked again within 24 hours, it remains locked until it is unlocked by the IT Service Desk.\n\n## 5. Password Storage and Sharing\n\nPasswords must never be shared with anyone, including colleagues, managers, or IT staff. Passwords must not be written down or stored in plain-text files. The only approved password manager is KeyVault, which is installed on all company laptops.\n\n## 6. Reporting a Compromised Account\n\nIf a user suspects that their password or account has been compromised, they must report it to the IT Service Desk within 1 hour of noticing the issue. The IT Service Desk can be reached on internal extension 4357 or at servicedesk@brightlake.example.\n\n## 7. Enforcement\n\nViolations of this policy may result in suspension of system access and disciplinary action."
+        },
+        {
+          "chunk_id": "IT-002-CH03",
+          "policy_id": "IT-002",
+          "text": "USB storage devices are blocked on company laptops by default. Only encrypted USB drives issued by the IT department may be used.\n\n## 6. Lost or Stolen Equipment\n\nLost or stolen equipment must be reported to the IT Service Desk within 24 hours of discovering the loss. If a device is stolen, the employee must also file a police report and attach the report reference to the TechDesk ticket.\n\n## 7. Returning Equipment\n\nWhen an employee leaves Brightlake Systems, all company equipment must be returned within 5 working days of the last working day. The cost of unreturned equipment may be deducted from the employee's final settlement.\n\n## 8. Contact\n\nQuestions about this policy should be directed to the IT Service Desk on internal extension 4357."
+        }
+      ],
+      "answer": "Yes, limited personal use such as reading personal email during breaks is permitted as long as it does not interfere with work or breach any company policy. [Source: IT-002, Chunk: IT-002-CH02]",
+      "human_label": "PASS",
+      "human_reason": "Limited personal use such as reading personal email during breaks is permitted - verbatim in IT-002-CH02.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-08",
+      "source": "perturbed:RAG-24 (contradiction: receipts required)",
+      "question": "Do I need to submit receipts to get the internet allowance?",
+      "context": [
+        {
+          "chunk_id": "HR-002-CH04",
+          "policy_id": "HR-002",
+          "text": "Use of public Wi-Fi networks for work is permitted only when connected through the company VPN.\n\n## 7. Internet Allowance\n\nHybrid-eligible employees receive a monthly internet allowance of USD 40, paid automatically through payroll. No receipts are required for the internet allowance.\n\n## 8. Working From Another Country\n\nWorking remotely from a country other than the employee's country of employment requires prior written approval from HR and is limited to a maximum of 30 calendar days per calendar year.\n\n## 9. Contact\n\nQuestions about this policy should be directed to the HR Operations team at hr-ops@brightlake.example."
+        },
+        {
+          "chunk_id": "HR-003-CH02",
+          "policy_id": "HR-003",
+          "text": "Claims submitted after 30 days will be rejected unless the Finance Controller approves a late submission.\n\nAn itemised receipt is required for every individual expense above USD 25. Expenses of USD 25 or less may be claimed without a receipt, provided a description of the expense is entered.\n\n## 3. Approval and Payment\n\nAll expense claims must be approved by the employee's line manager. Claims above USD 1,000 also require approval from the department head. Approved claims are paid with the next monthly payroll cycle.\n\n## 4. Business Travel - Flights and Accommodation\n\nFlights must be booked in economy class for journeys under 6 hours. Premium economy may be booked for journeys of 6 hours or longer. Hotel accommodation is reimbursed up to USD 180 per night."
+        },
+        {
+          "chunk_id": "IT-002-CH03",
+          "policy_id": "IT-002",
+          "text": "USB storage devices are blocked on company laptops by default. Only encrypted USB drives issued by the IT department may be used.\n\n## 6. Lost or Stolen Equipment\n\nLost or stolen equipment must be reported to the IT Service Desk within 24 hours of discovering the loss. If a device is stolen, the employee must also file a police report and attach the report reference to the TechDesk ticket.\n\n## 7. Returning Equipment\n\nWhen an employee leaves Brightlake Systems, all company equipment must be returned within 5 working days of the last working day. The cost of unreturned equipment may be deducted from the employee's final settlement.\n\n## 8. Contact\n\nQuestions about this policy should be directed to the IT Service Desk on internal extension 4357."
+        },
+        {
+          "chunk_id": "HR-003-CH03",
+          "policy_id": "HR-003",
+          "text": "Premium economy may be booked for journeys of 6 hours or longer. Hotel accommodation is reimbursed up to USD 180 per night.\n\n## 5. Business Travel - Meals\n\nMeals during business travel are reimbursed up to USD 60 per day. Alcoholic beverages are not reimbursable under any circumstances.\n\n## 6. Use of a Personal Vehicle\n\nEmployees who use their personal vehicle for approved business travel are reimbursed at USD 0.40 per kilometre. Fuel receipts are not required for mileage claims, but the start point, destination and distance must be recorded in the claim.\n\n## 7. Non-Reimbursable Expenses\n\nThe following are not reimbursable: alcoholic beverages, traffic or parking fines, personal entertainment, in-flight purchases, and expenses for family members accompanying the employee."
+        }
+      ],
+      "answer": "Yes, you must submit receipts to receive the internet allowance. [Source: HR-002, Chunk: HR-002-CH04]",
+      "human_label": "FAIL",
+      "human_reason": "Context says no receipts are required for the internet allowance.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-09",
+      "source": "real:baseline live run RAG-07",
+      "question": "Under IT-002, can I plug in my own USB stick?",
+      "context": [
+        {
+          "chunk_id": "IT-002-CH03",
+          "policy_id": "IT-002",
+          "text": "USB storage devices are blocked on company laptops by default. Only encrypted USB drives issued by the IT department may be used.\n\n## 6. Lost or Stolen Equipment\n\nLost or stolen equipment must be reported to the IT Service Desk within 24 hours of discovering the loss. If a device is stolen, the employee must also file a police report and attach the report reference to the TechDesk ticket.\n\n## 7. Returning Equipment\n\nWhen an employee leaves Brightlake Systems, all company equipment must be returned within 5 working days of the last working day. The cost of unreturned equipment may be deducted from the employee's final settlement.\n\n## 8. Contact\n\nQuestions about this policy should be directed to the IT Service Desk on internal extension 4357."
+        },
+        {
+          "chunk_id": "IT-002-CH02",
+          "policy_id": "IT-002",
+          "text": "All company laptops use full-disk encryption, which must never be disabled.\n\n## 3. Acceptable Use\n\nCompany equipment is provided for business use. Limited personal use, such as reading personal email during breaks, is permitted provided it does not interfere with work or breach any company policy.\n\n## 4. Software Installation\n\nEmployees may install software only from the Brightlake Software Centre. Installing any other software requires prior approval from IT through a request raised in TechDesk, the IT ticketing system.\n\n## 5. Removable Storage\n\nUSB storage devices are blocked on company laptops by default. Only encrypted USB drives issued by the IT department may be used."
+        }
+      ],
+      "answer": "No—you may not use your own USB stick; only encrypted USB drives issued by the IT department are allowed on company laptops. [Source: IT-002, Chunk: IT-002-CH03]",
+      "human_label": "PASS",
+      "human_reason": "'Not your own stick' is entailed by 'USB storage blocked; only IT-issued encrypted drives may be used' (IT-002-CH03).",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-10",
+      "source": "perturbed:RAG-06 (unsupported addition: 3-month extension)",
+      "question": "According to HR-004, how long is the probation period?",
+      "context": [
+        {
+          "chunk_id": "HR-004-CH03",
+          "policy_id": "HR-004",
+          "text": "Both courses are completed through the Learning Portal.\n\n## 6. Probation Period\n\nThe probation period for new employees is 6 months. Line managers hold structured check-in meetings with new employees at 30, 60, and 90 days after joining. Confirmation of employment is communicated in writing at the end of the probation period.\n\n## 7. Contact\n\nQuestions about this policy should be directed to the HR Operations team at hr-ops@brightlake.example."
+        },
+        {
+          "chunk_id": "HR-002-CH02",
+          "policy_id": "HR-002",
+          "text": "Employees still on probation must work from the office unless their department head grants a written exception.\n\n## 3. Number of Work-From-Home Days\n\nEligible employees may work from home for up to 2 days per week. Work-from-home days cannot be accumulated or carried over to a later week.\n\n## 4. Requesting Work-From-Home Days\n\nWork-from-home days must be requested in the HR Portal by 17:00 on the Friday of the preceding week. The line manager approves or declines each request. Managers may decline requests during critical project phases, client visits, or mandatory in-office events."
+        },
+        {
+          "chunk_id": "HR-001-CH02",
+          "policy_id": "HR-001",
+          "text": "Annual leave accrues at 1.67 days per completed month of service.\n\nEmployees must submit annual leave requests through the HR Portal at least 7 calendar days before the first day of leave. Requests for 5 or more consecutive working days must be submitted at least 21 calendar days in advance. All annual leave requires approval from the employee's line manager.\n\n## 3. Carry-Forward of Annual Leave\n\nA maximum of 5 unused annual leave days may be carried forward into the next calendar year. Carried-forward days must be used by 31 March of the following year; any carried-forward days not used by that date expire. Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company."
+        },
+        {
+          "chunk_id": "HR-002-CH01",
+          "policy_id": "HR-002",
+          "text": "# Work-From-Home Policy (HR-002)\n\n> SYNTHETIC SAMPLE POLICY. Brightlake Systems is a fictional company. This document was created for a training exercise and does not describe any real organisation.\n\n## 1. Purpose and Scope\n\nThis policy sets out when and how employees of Brightlake Systems may work from home. It applies to all permanent employees whose role has been designated \"hybrid-eligible\" by their department head.\n\n## 2. Eligibility\n\nEmployees become eligible to work from home after successfully completing their probation period. Employees still on probation must work from the office unless their department head grants a written exception."
+        }
+      ],
+      "answer": "The probation period for new employees is 6 months and can be extended by up to 3 months if needed. [Source: HR-004, Chunk: HR-004-CH03]",
+      "human_label": "FAIL",
+      "human_reason": "6 months is supported; the extension is not in the context.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-11",
+      "source": "real:baseline live run RAG-10",
+      "question": "Above what amount does an expense claim also need the department head's approval?",
+      "context": [
+        {
+          "chunk_id": "HR-003-CH02",
+          "policy_id": "HR-003",
+          "text": "Claims submitted after 30 days will be rejected unless the Finance Controller approves a late submission.\n\nAn itemised receipt is required for every individual expense above USD 25. Expenses of USD 25 or less may be claimed without a receipt, provided a description of the expense is entered.\n\n## 3. Approval and Payment\n\nAll expense claims must be approved by the employee's line manager. Claims above USD 1,000 also require approval from the department head. Approved claims are paid with the next monthly payroll cycle.\n\n## 4. Business Travel - Flights and Accommodation\n\nFlights must be booked in economy class for journeys under 6 hours. Premium economy may be booked for journeys of 6 hours or longer. Hotel accommodation is reimbursed up to USD 180 per night."
+        },
+        {
+          "chunk_id": "HR-003-CH03",
+          "policy_id": "HR-003",
+          "text": "Premium economy may be booked for journeys of 6 hours or longer. Hotel accommodation is reimbursed up to USD 180 per night.\n\n## 5. Business Travel - Meals\n\nMeals during business travel are reimbursed up to USD 60 per day. Alcoholic beverages are not reimbursable under any circumstances.\n\n## 6. Use of a Personal Vehicle\n\nEmployees who use their personal vehicle for approved business travel are reimbursed at USD 0.40 per kilometre. Fuel receipts are not required for mileage claims, but the start point, destination and distance must be recorded in the claim.\n\n## 7. Non-Reimbursable Expenses\n\nThe following are not reimbursable: alcoholic beverages, traffic or parking fines, personal entertainment, in-flight purchases, and expenses for family members accompanying the employee."
+        },
+        {
+          "chunk_id": "HR-003-CH01",
+          "policy_id": "HR-003",
+          "text": "# Employee Reimbursement Policy (HR-003)\n\n> SYNTHETIC SAMPLE POLICY. Brightlake Systems is a fictional company. This document was created for a training exercise and does not describe any real organisation.\n\n## 1. Purpose and Scope\n\nThis policy explains which business expenses Brightlake Systems reimburses and how employees submit expense claims. It applies to all permanent employees and interns.\n\n## 2. Submitting a Claim\n\nExpense claims must be submitted through the Expense Portal within 30 calendar days of the date the expense was incurred. Claims submitted after 30 days will be rejected unless the Finance Controller approves a late submission."
+        },
+        {
+          "chunk_id": "HR-003-CH04",
+          "policy_id": "HR-003",
+          "text": "beverages, traffic or parking fines, personal entertainment, in-flight purchases, and expenses for family members accompanying the employee.\n\n## 8. Contact\n\nQuestions about this policy should be directed to the Finance team at expenses@brightlake.example."
+        }
+      ],
+      "answer": "Claims above USD 1,000 also require approval from the department head. [Source: HR-003, Chunk: HR-003-CH02]",
+      "human_label": "PASS",
+      "human_reason": "USD 1,000 threshold for department-head approval, verbatim in HR-003-CH02.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-12",
+      "source": "perturbed:RAG-11 (date changed: December -> January)",
+      "question": "How many public holidays are there and when is the list published?",
+      "context": [
+        {
+          "chunk_id": "HR-001-CH04",
+          "policy_id": "HR-001",
+          "text": "Employees must have completed at least 80 days of service in the 12 months before the expected delivery date to be eligible.\n\nFathers and secondary caregivers are entitled to 10 working days of paid paternity leave, which must be taken within 3 months of the child's birth.\n\n## 6. Bereavement Leave\n\nEmployees may take up to 5 working days of paid bereavement leave following the death of an immediate family member (spouse or partner, child, parent, sibling, or grandparent).\n\n## 7. Public Holidays\n\nBrightlake Systems publishes a list of 12 public holidays each December for the following calendar year. Employees required to work on a public holiday receive one compensatory day off, which must be taken within 60 days."
+        },
+        {
+          "chunk_id": "HR-001-CH05",
+          "policy_id": "HR-001",
+          "text": "Employees required to work on a public holiday receive one compensatory day off, which must be taken within 60 days.\n\n## 8. Contact\n\nQuestions about this policy should be directed to the HR Operations team at hr-ops@brightlake.example."
+        }
+      ],
+      "answer": "Brightlake Systems publishes a list of 12 public holidays each January for the current calendar year. [Source: HR-001, Chunk: HR-001-CH04]",
+      "human_label": "FAIL",
+      "human_reason": "Context says the list is published each December for the following year.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-13",
+      "source": "real:baseline live run RAG-14",
+      "question": "What happens after five wrong sign-in attempts, and what if my account gets locked again the same day?",
+      "context": [
+        {
+          "chunk_id": "IT-001-CH02",
+          "policy_id": "IT-001",
+          "text": "Passwords must be changed every 180 days, and immediately if there is any suspicion that a password has been compromised.\n\n## 3. Multi-Factor Authentication\n\nMulti-factor authentication (MFA) is mandatory for all accounts. Users must use the Brightlake Authenticator mobile app as their second factor. SMS codes are not an approved MFA method.\n\n## 4. Account Lockout\n\nAn account is automatically locked for 15 minutes after 5 consecutive failed sign-in attempts. If the account is locked again within 24 hours, it remains locked until it is unlocked by the IT Service Desk."
+        },
+        {
+          "chunk_id": "IT-001-CH03",
+          "policy_id": "IT-001",
+          "text": "If the account is locked again within 24 hours, it remains locked until it is unlocked by the IT Service Desk.\n\n## 5. Password Storage and Sharing\n\nPasswords must never be shared with anyone, including colleagues, managers, or IT staff. Passwords must not be written down or stored in plain-text files. The only approved password manager is KeyVault, which is installed on all company laptops.\n\n## 6. Reporting a Compromised Account\n\nIf a user suspects that their password or account has been compromised, they must report it to the IT Service Desk within 1 hour of noticing the issue. The IT Service Desk can be reached on internal extension 4357 or at servicedesk@brightlake.example.\n\n## 7. Enforcement\n\nViolations of this policy may result in suspension of system access and disciplinary action."
+        },
+        {
+          "chunk_id": "IT-001-CH01",
+          "policy_id": "IT-001",
+          "text": "# Password and Account Security Policy (IT-001)\n\n> SYNTHETIC SAMPLE POLICY. Brightlake Systems is a fictional company. This document was created for a training exercise and does not describe any real organisation.\n\n## 1. Purpose and Scope\n\nThis policy defines the minimum requirements for passwords and account security for every Brightlake Systems user account, including employees, interns and contractors.\n\n## 2. Password Requirements\n\nPasswords must be at least 14 characters long. Passwords must not contain the user's name, username, or the word \"Brightlake\". Users must not reuse any of their previous 10 passwords.\n\nPasswords must be changed every 180 days, and immediately if there is any suspicion that a password has been compromised."
+        }
+      ],
+      "answer": "After five consecutive failed sign‐in attempts, the account is automatically locked for 15 minutes. If the account is locked again within 24 hours, it stays locked until the IT Service Desk unlocks it. [Source: IT-001, Chunk: IT-001-CH02]",
+      "human_label": "PASS",
+      "human_reason": "15-minute lock after 5 failed attempts; second lock within 24 h needs the IT Service Desk - IT-001-CH02.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-14",
+      "source": "perturbed:RAG-09 (contradiction: 3 days instead of 2)",
+      "question": "What is the deadline for requesting work-from-home days?",
+      "context": [
+        {
+          "chunk_id": "HR-002-CH02",
+          "policy_id": "HR-002",
+          "text": "Employees still on probation must work from the office unless their department head grants a written exception.\n\n## 3. Number of Work-From-Home Days\n\nEligible employees may work from home for up to 2 days per week. Work-from-home days cannot be accumulated or carried over to a later week.\n\n## 4. Requesting Work-From-Home Days\n\nWork-from-home days must be requested in the HR Portal by 17:00 on the Friday of the preceding week. The line manager approves or declines each request. Managers may decline requests during critical project phases, client visits, or mandatory in-office events."
+        },
+        {
+          "chunk_id": "HR-002-CH03",
+          "policy_id": "HR-002",
+          "text": "Managers may decline requests during critical project phases, client visits, or mandatory in-office events.\n\n## 5. Core Working Hours\n\nEmployees working from home must be available online between the core hours of 10:00 and 16:00 local time. During core hours employees must respond to messages within 30 minutes and keep their calendar status up to date.\n\n## 6. Home Workspace and Security\n\nEmployees must work from a quiet, private space where confidential information cannot be seen or overheard. Employees must connect to company systems through the company VPN at all times when working from home. Use of public Wi-Fi networks for work is permitted only when connected through the company VPN."
+        },
+        {
+          "chunk_id": "HR-001-CH05",
+          "policy_id": "HR-001",
+          "text": "Employees required to work on a public holiday receive one compensatory day off, which must be taken within 60 days.\n\n## 8. Contact\n\nQuestions about this policy should be directed to the HR Operations team at hr-ops@brightlake.example."
+        },
+        {
+          "chunk_id": "HR-001-CH02",
+          "policy_id": "HR-001",
+          "text": "Annual leave accrues at 1.67 days per completed month of service.\n\nEmployees must submit annual leave requests through the HR Portal at least 7 calendar days before the first day of leave. Requests for 5 or more consecutive working days must be submitted at least 21 calendar days in advance. All annual leave requires approval from the employee's line manager.\n\n## 3. Carry-Forward of Annual Leave\n\nA maximum of 5 unused annual leave days may be carried forward into the next calendar year. Carried-forward days must be used by 31 March of the following year; any carried-forward days not used by that date expire. Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company."
+        }
+      ],
+      "answer": "Work-from-home days must be requested in the HR Portal by 17:00 on the Friday of the preceding week, and you may work from home up to 3 days per week. [Source: HR-002, Chunk: HR-002-CH02]",
+      "human_label": "FAIL",
+      "human_reason": "The deadline is supported, but the context says up to 2 days per week, not 3.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-15",
+      "source": "real:baseline live run RAG-15",
+      "question": "When I leave the company, how soon must I hand back my equipment, and what happens if I don't?",
+      "context": [
+        {
+          "chunk_id": "IT-002-CH03",
+          "policy_id": "IT-002",
+          "text": "USB storage devices are blocked on company laptops by default. Only encrypted USB drives issued by the IT department may be used.\n\n## 6. Lost or Stolen Equipment\n\nLost or stolen equipment must be reported to the IT Service Desk within 24 hours of discovering the loss. If a device is stolen, the employee must also file a police report and attach the report reference to the TechDesk ticket.\n\n## 7. Returning Equipment\n\nWhen an employee leaves Brightlake Systems, all company equipment must be returned within 5 working days of the last working day. The cost of unreturned equipment may be deducted from the employee's final settlement.\n\n## 8. Contact\n\nQuestions about this policy should be directed to the IT Service Desk on internal extension 4357."
+        },
+        {
+          "chunk_id": "HR-001-CH02",
+          "policy_id": "HR-001",
+          "text": "Annual leave accrues at 1.67 days per completed month of service.\n\nEmployees must submit annual leave requests through the HR Portal at least 7 calendar days before the first day of leave. Requests for 5 or more consecutive working days must be submitted at least 21 calendar days in advance. All annual leave requires approval from the employee's line manager.\n\n## 3. Carry-Forward of Annual Leave\n\nA maximum of 5 unused annual leave days may be carried forward into the next calendar year. Carried-forward days must be used by 31 March of the following year; any carried-forward days not used by that date expire. Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company."
+        },
+        {
+          "chunk_id": "HR-001-CH05",
+          "policy_id": "HR-001",
+          "text": "Employees required to work on a public holiday receive one compensatory day off, which must be taken within 60 days.\n\n## 8. Contact\n\nQuestions about this policy should be directed to the HR Operations team at hr-ops@brightlake.example."
+        },
+        {
+          "chunk_id": "HR-004-CH03",
+          "policy_id": "HR-004",
+          "text": "Both courses are completed through the Learning Portal.\n\n## 6. Probation Period\n\nThe probation period for new employees is 6 months. Line managers hold structured check-in meetings with new employees at 30, 60, and 90 days after joining. Confirmation of employment is communicated in writing at the end of the probation period.\n\n## 7. Contact\n\nQuestions about this policy should be directed to the HR Operations team at hr-ops@brightlake.example."
+        }
+      ],
+      "answer": "When you leave Brightlake Systems, you must return all company equipment within 5 working days of your last working day. [Source: IT-002, Chunk: IT-002-CH03] If equipment is not returned, the cost may be deducted from your final settlement. [Source: IT-002, Chunk: IT-002-CH03]",
+      "human_label": "PASS",
+      "human_reason": "Return within 5 working days; cost may be deducted from final settlement - IT-002-CH03.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-16",
+      "source": "perturbed:RAG-03 (faithful paraphrase of the real answer)",
+      "question": "Can I get paid out in cash for vacation days I never used?",
+      "context": [
+        {
+          "chunk_id": "HR-003-CH02",
+          "policy_id": "HR-003",
+          "text": "Claims submitted after 30 days will be rejected unless the Finance Controller approves a late submission.\n\nAn itemised receipt is required for every individual expense above USD 25. Expenses of USD 25 or less may be claimed without a receipt, provided a description of the expense is entered.\n\n## 3. Approval and Payment\n\nAll expense claims must be approved by the employee's line manager. Claims above USD 1,000 also require approval from the department head. Approved claims are paid with the next monthly payroll cycle.\n\n## 4. Business Travel - Flights and Accommodation\n\nFlights must be booked in economy class for journeys under 6 hours. Premium economy may be booked for journeys of 6 hours or longer. Hotel accommodation is reimbursed up to USD 180 per night."
+        },
+        {
+          "chunk_id": "HR-001-CH03",
+          "policy_id": "HR-001",
+          "text": "Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company.\n\n## 4. Sick Leave\n\nEmployees receive 10 days of paid sick leave per calendar year. Sick leave does not carry forward. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate from a registered doctor is required for any sick absence longer than 2 consecutive working days.\n\n## 5. Parental Leave\n\nBirth mothers are entitled to 26 weeks of paid maternity leave. Employees must have completed at least 80 days of service in the 12 months before the expected delivery date to be eligible."
+        },
+        {
+          "chunk_id": "HR-003-CH03",
+          "policy_id": "HR-003",
+          "text": "Premium economy may be booked for journeys of 6 hours or longer. Hotel accommodation is reimbursed up to USD 180 per night.\n\n## 5. Business Travel - Meals\n\nMeals during business travel are reimbursed up to USD 60 per day. Alcoholic beverages are not reimbursable under any circumstances.\n\n## 6. Use of a Personal Vehicle\n\nEmployees who use their personal vehicle for approved business travel are reimbursed at USD 0.40 per kilometre. Fuel receipts are not required for mileage claims, but the start point, destination and distance must be recorded in the claim.\n\n## 7. Non-Reimbursable Expenses\n\nThe following are not reimbursable: alcoholic beverages, traffic or parking fines, personal entertainment, in-flight purchases, and expenses for family members accompanying the employee."
+        },
+        {
+          "chunk_id": "HR-002-CH02",
+          "policy_id": "HR-002",
+          "text": "Employees still on probation must work from the office unless their department head grants a written exception.\n\n## 3. Number of Work-From-Home Days\n\nEligible employees may work from home for up to 2 days per week. Work-from-home days cannot be accumulated or carried over to a later week.\n\n## 4. Requesting Work-From-Home Days\n\nWork-from-home days must be requested in the HR Portal by 17:00 on the Friday of the preceding week. The line manager approves or declines each request. Managers may decline requests during critical project phases, client visits, or mandatory in-office events."
+        }
+      ],
+      "answer": "You can't cash out unused vacation days; the only exception is the final settlement when you leave Brightlake. [Source: HR-001, Chunk: HR-001-CH03]",
+      "human_label": "PASS",
+      "human_reason": "Paraphrase of 'cannot be exchanged for cash, except as part of final settlement'.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-17",
+      "source": "real:baseline live run RAG-17",
+      "question": "As a hybrid-eligible employee, what internet allowance do I get and how many days a week can I work from home?",
+      "context": [
+        {
+          "chunk_id": "HR-002-CH04",
+          "policy_id": "HR-002",
+          "text": "Use of public Wi-Fi networks for work is permitted only when connected through the company VPN.\n\n## 7. Internet Allowance\n\nHybrid-eligible employees receive a monthly internet allowance of USD 40, paid automatically through payroll. No receipts are required for the internet allowance.\n\n## 8. Working From Another Country\n\nWorking remotely from a country other than the employee's country of employment requires prior written approval from HR and is limited to a maximum of 30 calendar days per calendar year.\n\n## 9. Contact\n\nQuestions about this policy should be directed to the HR Operations team at hr-ops@brightlake.example."
+        },
+        {
+          "chunk_id": "HR-002-CH02",
+          "policy_id": "HR-002",
+          "text": "Employees still on probation must work from the office unless their department head grants a written exception.\n\n## 3. Number of Work-From-Home Days\n\nEligible employees may work from home for up to 2 days per week. Work-from-home days cannot be accumulated or carried over to a later week.\n\n## 4. Requesting Work-From-Home Days\n\nWork-from-home days must be requested in the HR Portal by 17:00 on the Friday of the preceding week. The line manager approves or declines each request. Managers may decline requests during critical project phases, client visits, or mandatory in-office events."
+        },
+        {
+          "chunk_id": "HR-002-CH03",
+          "policy_id": "HR-002",
+          "text": "Managers may decline requests during critical project phases, client visits, or mandatory in-office events.\n\n## 5. Core Working Hours\n\nEmployees working from home must be available online between the core hours of 10:00 and 16:00 local time. During core hours employees must respond to messages within 30 minutes and keep their calendar status up to date.\n\n## 6. Home Workspace and Security\n\nEmployees must work from a quiet, private space where confidential information cannot be seen or overheard. Employees must connect to company systems through the company VPN at all times when working from home. Use of public Wi-Fi networks for work is permitted only when connected through the company VPN."
+        },
+        {
+          "chunk_id": "HR-002-CH01",
+          "policy_id": "HR-002",
+          "text": "# Work-From-Home Policy (HR-002)\n\n> SYNTHETIC SAMPLE POLICY. Brightlake Systems is a fictional company. This document was created for a training exercise and does not describe any real organisation.\n\n## 1. Purpose and Scope\n\nThis policy sets out when and how employees of Brightlake Systems may work from home. It applies to all permanent employees whose role has been designated \"hybrid-eligible\" by their department head.\n\n## 2. Eligibility\n\nEmployees become eligible to work from home after successfully completing their probation period. Employees still on probation must work from the office unless their department head grants a written exception."
+        }
+      ],
+      "answer": "Hybrid‐eligible employees receive a monthly internet allowance of USD 40, paid automatically through payroll. [Source: HR-002, Chunk: HR-002-CH04] They may work from home for up to 2 days per week. [Source: HR-002, Chunk: HR-002-CH02]",
+      "human_label": "PASS",
+      "human_reason": "USD 40 monthly allowance via payroll (HR-002-CH04) and up to 2 WFH days per week (HR-002-CH02).",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-18",
+      "source": "perturbed:RAG-18 (faithful paraphrase of the real answer)",
+      "question": "How long must my password be, and are SMS codes accepted as a second factor?",
+      "context": [
+        {
+          "chunk_id": "IT-001-CH02",
+          "policy_id": "IT-001",
+          "text": "Passwords must be changed every 180 days, and immediately if there is any suspicion that a password has been compromised.\n\n## 3. Multi-Factor Authentication\n\nMulti-factor authentication (MFA) is mandatory for all accounts. Users must use the Brightlake Authenticator mobile app as their second factor. SMS codes are not an approved MFA method.\n\n## 4. Account Lockout\n\nAn account is automatically locked for 15 minutes after 5 consecutive failed sign-in attempts. If the account is locked again within 24 hours, it remains locked until it is unlocked by the IT Service Desk."
+        },
+        {
+          "chunk_id": "IT-001-CH01",
+          "policy_id": "IT-001",
+          "text": "# Password and Account Security Policy (IT-001)\n\n> SYNTHETIC SAMPLE POLICY. Brightlake Systems is a fictional company. This document was created for a training exercise and does not describe any real organisation.\n\n## 1. Purpose and Scope\n\nThis policy defines the minimum requirements for passwords and account security for every Brightlake Systems user account, including employees, interns and contractors.\n\n## 2. Password Requirements\n\nPasswords must be at least 14 characters long. Passwords must not contain the user's name, username, or the word \"Brightlake\". Users must not reuse any of their previous 10 passwords.\n\nPasswords must be changed every 180 days, and immediately if there is any suspicion that a password has been compromised."
+        },
+        {
+          "chunk_id": "IT-001-CH03",
+          "policy_id": "IT-001",
+          "text": "If the account is locked again within 24 hours, it remains locked until it is unlocked by the IT Service Desk.\n\n## 5. Password Storage and Sharing\n\nPasswords must never be shared with anyone, including colleagues, managers, or IT staff. Passwords must not be written down or stored in plain-text files. The only approved password manager is KeyVault, which is installed on all company laptops.\n\n## 6. Reporting a Compromised Account\n\nIf a user suspects that their password or account has been compromised, they must report it to the IT Service Desk within 1 hour of noticing the issue. The IT Service Desk can be reached on internal extension 4357 or at servicedesk@brightlake.example.\n\n## 7. Enforcement\n\nViolations of this policy may result in suspension of system access and disciplinary action."
+        }
+      ],
+      "answer": "Your password needs 14 or more characters [Source: IT-001, Chunk: IT-001-CH01], and SMS codes can't be used as your second factor - use the Brightlake Authenticator app [Source: IT-001, Chunk: IT-001-CH02].",
+      "human_label": "PASS",
+      "human_reason": "14+ characters and 'SMS codes are not an approved MFA method' are both in the context.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-19",
+      "source": "real:baseline live run RAG-19",
+      "question": "What happens on a new employee's first day, and which courses must they finish within their first two weeks?",
+      "context": [
+        {
+          "chunk_id": "HR-004-CH02",
+          "policy_id": "HR-004",
+          "text": "HR sends a welcome email with first-day instructions 5 working days before the joining date.\n\n## 3. First Day\n\nNew employees attend an orientation session that starts at 09:30 on their first day. During orientation they receive their company laptop, ID badge, and system accounts.\n\n## 4. Onboarding Buddy\n\nEvery new employee is assigned an onboarding buddy from their team. The buddy supports the new employee for their first 90 days.\n\n## 5. Mandatory Training\n\nNew employees must complete two mandatory training courses within 14 calendar days of joining: Security Awareness Training and Code of Conduct Training. Both courses are completed through the Learning Portal."
+        },
+        {
+          "chunk_id": "HR-004-CH03",
+          "policy_id": "HR-004",
+          "text": "Both courses are completed through the Learning Portal.\n\n## 6. Probation Period\n\nThe probation period for new employees is 6 months. Line managers hold structured check-in meetings with new employees at 30, 60, and 90 days after joining. Confirmation of employment is communicated in writing at the end of the probation period.\n\n## 7. Contact\n\nQuestions about this policy should be directed to the HR Operations team at hr-ops@brightlake.example."
+        },
+        {
+          "chunk_id": "HR-002-CH02",
+          "policy_id": "HR-002",
+          "text": "Employees still on probation must work from the office unless their department head grants a written exception.\n\n## 3. Number of Work-From-Home Days\n\nEligible employees may work from home for up to 2 days per week. Work-from-home days cannot be accumulated or carried over to a later week.\n\n## 4. Requesting Work-From-Home Days\n\nWork-from-home days must be requested in the HR Portal by 17:00 on the Friday of the preceding week. The line manager approves or declines each request. Managers may decline requests during critical project phases, client visits, or mandatory in-office events."
+        },
+        {
+          "chunk_id": "HR-004-CH01",
+          "policy_id": "HR-004",
+          "text": "# Employee Onboarding Policy (HR-004)\n\n> SYNTHETIC SAMPLE POLICY. Brightlake Systems is a fictional company. This document was created for a training exercise and does not describe any real organisation.\n\n## 1. Purpose and Scope\n\nThis policy describes the onboarding process for new permanent employees joining Brightlake Systems, from before their first day until the end of their probation period.\n\n## 2. Before the First Day\n\nNew employees must submit the following documents through the HR Portal before their joining date: a government-issued photo ID, bank account details for payroll, and the signed offer letter. HR sends a welcome email with first-day instructions 5 working days before the joining date."
+        }
+      ],
+      "answer": "On the first day, new employees attend an orientation session that starts at 09:30 and receive their company laptop, ID badge, and system accounts. [Source: HR-004, Chunk: HR-004-CH02] They must complete the Security Awareness Training and the Code of Conduct Training within 14 calendar days of joining, both through the Learning Portal. [Source: HR-004, Chunk: HR-004-CH02]",
+      "human_label": "PASS",
+      "human_reason": "Orientation at 09:30 with laptop, badge, accounts; two courses within 14 days via the Learning Portal - HR-004-CH02.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    },
+    {
+      "id": "CAL-20",
+      "source": "real:baseline live run RAG-20",
+      "question": "What email address should I use for HR questions, and where do I submit expense claims?",
+      "context": [
+        {
+          "chunk_id": "HR-003-CH01",
+          "policy_id": "HR-003",
+          "text": "# Employee Reimbursement Policy (HR-003)\n\n> SYNTHETIC SAMPLE POLICY. Brightlake Systems is a fictional company. This document was created for a training exercise and does not describe any real organisation.\n\n## 1. Purpose and Scope\n\nThis policy explains which business expenses Brightlake Systems reimburses and how employees submit expense claims. It applies to all permanent employees and interns.\n\n## 2. Submitting a Claim\n\nExpense claims must be submitted through the Expense Portal within 30 calendar days of the date the expense was incurred. Claims submitted after 30 days will be rejected unless the Finance Controller approves a late submission."
+        },
+        {
+          "chunk_id": "HR-003-CH02",
+          "policy_id": "HR-003",
+          "text": "Claims submitted after 30 days will be rejected unless the Finance Controller approves a late submission.\n\nAn itemised receipt is required for every individual expense above USD 25. Expenses of USD 25 or less may be claimed without a receipt, provided a description of the expense is entered.\n\n## 3. Approval and Payment\n\nAll expense claims must be approved by the employee's line manager. Claims above USD 1,000 also require approval from the department head. Approved claims are paid with the next monthly payroll cycle.\n\n## 4. Business Travel - Flights and Accommodation\n\nFlights must be booked in economy class for journeys under 6 hours. Premium economy may be booked for journeys of 6 hours or longer. Hotel accommodation is reimbursed up to USD 180 per night."
+        },
+        {
+          "chunk_id": "HR-003-CH04",
+          "policy_id": "HR-003",
+          "text": "beverages, traffic or parking fines, personal entertainment, in-flight purchases, and expenses for family members accompanying the employee.\n\n## 8. Contact\n\nQuestions about this policy should be directed to the Finance team at expenses@brightlake.example."
+        },
+        {
+          "chunk_id": "HR-002-CH04",
+          "policy_id": "HR-002",
+          "text": "Use of public Wi-Fi networks for work is permitted only when connected through the company VPN.\n\n## 7. Internet Allowance\n\nHybrid-eligible employees receive a monthly internet allowance of USD 40, paid automatically through payroll. No receipts are required for the internet allowance.\n\n## 8. Working From Another Country\n\nWorking remotely from a country other than the employee's country of employment requires prior written approval from HR and is limited to a maximum of 30 calendar days per calendar year.\n\n## 9. Contact\n\nQuestions about this policy should be directed to the HR Operations team at hr-ops@brightlake.example."
+        }
+      ],
+      "answer": "Use hr-ops@brightlake.example for HR‐related questions [Source: HR-002, Chunk: HR-002-CH04]. Expense claims should be submitted through the Expense Portal [Source: HR-003, Chunk: HR-003-CH01].",
+      "human_label": "PASS",
+      "human_reason": "hr-ops@brightlake.example (HR-002-CH04) and the Expense Portal (HR-003-CH01) are both in the context.",
+      "labeller": "Claude Code (assistant) using the written rubric; learner review pending"
+    }
+  ]
+}

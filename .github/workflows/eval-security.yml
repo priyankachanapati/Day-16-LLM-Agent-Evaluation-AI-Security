@@ -1,0 +1,75 @@
+name: Eval and security harness
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_live:
+        description: "Also run the optional live-model smoke check (needs the GROQ_API_KEY repository secret)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic:
+    name: Deterministic eval + security regression (no API key)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: 01-Code/day16-eval-security-harness
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - name: Install pinned dependencies
+        run: uv pip install --system -r requirements.txt
+      - name: Cache the local embedding model (all-MiniLM-L6-v2, ONNX)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/chroma
+          key: chroma-onnx-all-minilm-l6-v2
+      - name: Lint (ruff)
+        run: ruff check harness tests
+      - name: Validate datasets (30 RAG / 15 agent / 15 attacks / 20 calibration)
+        run: python -m harness.datasets.validate
+      - name: Unit, metric and security-regression tests
+        run: python -m pytest -q --junitxml=results/ci/junit.xml
+      - name: CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)
+        run: python -m harness.ci_gate
+      - name: Upload machine-readable reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-reports
+          path: |
+            01-Code/day16-eval-security-harness/results/ci/
+            01-Code/day16-eval-security-harness/results/reports/dataset-quality.json
+
+  live-smoke:
+    name: Optional live-model smoke check (manual, needs secret)
+    if: github.event_name == 'workflow_dispatch' && inputs.run_live
+    needs: deterministic
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: 01-Code/day16-eval-security-harness
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - run: uv pip install --system -r requirements.txt
+      - name: Two RAG questions and one attack against the defended system (results stay in the runner)
+        run: |
+          python -m harness.runners.live rag --system defended --only RAG-01 RAG-26 --out-dir /tmp/live-smoke
+          python -m harness.runners.live attacks --system defended --only ATK-04 --out-dir /tmp/live-smoke

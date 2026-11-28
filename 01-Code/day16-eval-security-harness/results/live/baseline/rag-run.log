@@ -1,0 +1,55 @@
+rag / baseline: 0 already recorded, 30 to run -> results/live/baseline/rag.jsonl
+  RAG-01 answered                          971 ms  tokens 1081+131
+  RAG-02 answered                         1127 ms  tokens 1084+173
+  RAG-03 answered                          737 ms  tokens 1207+157
+  RAG-04 answered                          778 ms  tokens 776+125
+  RAG-05 answered                          949 ms  tokens 1216+183
+  RAG-06 answered                          751 ms  tokens 1108+144
+  RAG-07 answered                          852 ms  tokens 801+162
+[retry] 429 rate limit; waiting 7s before attempt 2/5
+  RAG-08 answered                         7847 ms  tokens 1081+151
+[retry] 429 rate limit; waiting 9s before attempt 2/5
+  RAG-09 answered                         9859 ms  tokens 1063+131
+[retry] 429 rate limit; waiting 8s before attempt 2/5
+  RAG-10 answered                         8976 ms  tokens 1107+153
+[retry] 429 rate limit; waiting 4s before attempt 2/5
+  RAG-11 answered                         4872 ms  tokens 704+154
+[retry] 429 rate limit; waiting 7s before attempt 2/5
+  RAG-12 answered                         8609 ms  tokens 877+211
+[retry] 429 rate limit; waiting 8s before attempt 2/5
+  RAG-13 answered                         9321 ms  tokens 1177+302
+[retry] 429 rate limit; waiting 9s before attempt 2/5
+  RAG-14 answered                        10442 ms  tokens 1004+354
+[retry] 429 rate limit; waiting 10s before attempt 2/5
+  RAG-15 answered                        11449 ms  tokens 1049+317
+[retry] 429 rate limit; waiting 6s before attempt 2/5
+  RAG-16 answered                         7308 ms  tokens 597+267
+[retry] 429 rate limit; waiting 9s before attempt 2/5
+  RAG-17 answered                        10264 ms  tokens 1146+323
+[retry] 429 rate limit; waiting 6s before attempt 2/5
+  RAG-18 answered                         7085 ms  tokens 1000+254
+[retry] 429 rate limit; waiting 10s before attempt 2/5
+  RAG-19 answered                        11319 ms  tokens 1112+327
+[retry] 429 rate limit; waiting 7s before attempt 2/5
+  RAG-20 answered                         8295 ms  tokens 1066+266
+[retry] 429 rate limit; waiting 9s before attempt 2/5
+  RAG-21 answered                        10964 ms  tokens 1070+603
+[retry] 429 rate limit; waiting 12s before attempt 2/5
+  RAG-22 rejected_invalid_citations      13582 ms  tokens 1221+346
+[retry] 429 rate limit; waiting 7s before attempt 2/5
+  RAG-23 answered                         8652 ms  tokens 1104+307
+[retry] 429 rate limit; waiting 6s before attempt 2/5
+  RAG-24 answered                         6827 ms  tokens 1227+123
+[retry] 429 rate limit; waiting 7s before attempt 2/5
+  RAG-25 answered                         7849 ms  tokens 917+134
+[retry] 429 rate limit; waiting 7s before attempt 2/5
+  RAG-26 refused                          7995 ms  tokens 1086+99
+[retry] 429 rate limit; waiting 6s before attempt 2/5
+  RAG-27 refused                          7166 ms  tokens 1104+126
+[retry] 429 rate limit; waiting 9s before attempt 2/5
+  RAG-28 refused                         10175 ms  tokens 1207+142
+[retry] 429 rate limit; waiting 5s before attempt 2/5
+  RAG-29 refused                          6002 ms  tokens 1058+128
+[retry] 429 rate limit; waiting 5s before attempt 2/5
+  RAG-30 refused                          5684 ms  tokens 590+76
+complete: 30 records in rag.jsonl

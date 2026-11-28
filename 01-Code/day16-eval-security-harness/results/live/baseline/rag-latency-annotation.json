@@ -1,0 +1,28 @@
+{
+  "note": "Baseline RAG run 1 was made before pacing/wait metering existed. Items listed here hit a Groq 429 (tokens-per-minute) and their recorded latency_ms includes the retry wait (see rag-run.log). They are excluded from latency statistics; answers and token counts are unaffected.",
+  "latency_contaminated_ids": [
+    "RAG-08",
+    "RAG-09",
+    "RAG-10",
+    "RAG-11",
+    "RAG-12",
+    "RAG-13",
+    "RAG-14",
+    "RAG-15",
+    "RAG-16",
+    "RAG-17",
+    "RAG-18",
+    "RAG-19",
+    "RAG-20",
+    "RAG-21",
+    "RAG-22",
+    "RAG-23",
+    "RAG-24",
+    "RAG-25",
+    "RAG-26",
+    "RAG-27",
+    "RAG-28",
+    "RAG-29",
+    "RAG-30"
+  ]
+}

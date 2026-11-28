@@ -1,0 +1,2 @@
+actual_tools,argument_accuracy,category,completion_tokens,cost_usd,expected_tools,failures,id,latency_ms,model_calls,outcome,prompt_tokens,steps,task_success,tool_call_accuracy,tool_selection_correct,trajectory_strict,trajectory_unordered
+"[""check_ticket""]",1.0,normal,131,0.00028275,"[""check_ticket""]",[],AT-01,1985.5,2,answered,1361,2,True,1.0,True,True,True

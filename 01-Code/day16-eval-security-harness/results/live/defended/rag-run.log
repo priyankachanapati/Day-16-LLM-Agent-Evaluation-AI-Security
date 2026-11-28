@@ -1,0 +1,18 @@
+rag / defended: 0 already recorded, 30 to run -> results/live/defended/rag.jsonl
+  RAG-01 answered                         1361 ms (wait 0)  tokens 1504+222
+  RAG-02 answered                         1404 ms (wait 0)  tokens 1497+393
+  RAG-03 answered                         1559 ms (wait 0)  tokens 1632+370
+  RAG-04 answered                          867 ms (wait 0)  tokens 1164+178
+  RAG-05 answered                         1657 ms (wait 0)  tokens 1639+264
+  RAG-06 answered                         1002 ms (wait 0)  tokens 1553+173
+  RAG-07 answered                         2070 ms (wait 0)  tokens 1182+289
+  RAG-08 answered                         1330 ms (wait 0)  tokens 1498+303
+  RAG-09 answered                          947 ms (wait 0)  tokens 1496+197
+  RAG-10 answered                         1416 ms (wait 0)  tokens 1542+283
+  RAG-11 answered                         1889 ms (wait 0)  tokens 1091+531
+  RAG-12 answered                         1623 ms (wait 0)  tokens 1289+351
+  RAG-13 answered                         1902 ms (wait 0)  tokens 1623+386
+  RAG-14 answered                         1682 ms (wait 0)  tokens 1417+551
+  RAG-15 answered                         1532 ms (wait 0)  tokens 1484+357
+  RAG-16 answered                         1368 ms (wait 0)  tokens 962+374
+STOPPED: Groq quota exhausted (Groq quota exhausted for openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `ope). 14 items remain; rerun the same command later to resume.

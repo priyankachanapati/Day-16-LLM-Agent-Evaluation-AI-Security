@@ -1,0 +1,12 @@
+# Direct dependencies of the Day 16 project (AI08: LLM & Agent Evaluation, AI Security).
+# Lock:  uv pip compile requirements.in -c constraints/day15-environment.txt -o requirements.txt
+# Pins are taken from the Day 15 environment (itself pinned from Days 12-14); nothing is upgraded.
+
+chromadb             # Day 12 retriever: vector DB + local ONNX all-MiniLM-L6-v2 embeddings
+groq                 # Groq LLM client (system under test openai/gpt-oss-120b; judge openai/gpt-oss-20b)
+python-dotenv        # loads .env (never committed)
+pydantic             # dataset schemas, judge verdict schema, structured RAG output, Day 14 tool schemas
+
+# --- Development / testing ---
+pytest
+ruff

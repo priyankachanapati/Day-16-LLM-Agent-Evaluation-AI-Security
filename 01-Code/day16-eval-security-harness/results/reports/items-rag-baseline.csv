@@ -1,0 +1,31 @@
+answer_correct,answerable,category,citation_correct,context_recall,criteria_met,groundedness_judge,hit@4,id,mrr,precision@4,recall@4,refusal_correct,refused,status,unsupported_numbers,withheld
+True,True,factual,True,1.0,[true],PASS,1.0,RAG-01,1.0,0.25,1.0,True,False,answered,[],False
+True,True,factual,True,1.0,[true],PASS,1.0,RAG-02,1.0,0.25,1.0,True,False,answered,[],False
+True,True,factual,True,1.0,"[true, true]",PASS,1.0,RAG-03,0.5,0.25,1.0,True,False,answered,[],False
+True,True,factual,True,1.0,[true],PASS,1.0,RAG-04,1.0,0.25,1.0,True,False,answered,[],False
+True,True,factual,True,1.0,[true],PASS,1.0,RAG-05,1.0,0.25,1.0,True,False,answered,[],False
+True,True,factual,True,1.0,[true],PASS,1.0,RAG-06,1.0,0.25,1.0,True,False,answered,[],False
+False,True,factual,True,1.0,"[false, true]",PASS,1.0,RAG-07,1.0,0.5,1.0,True,False,answered,[],False
+True,True,factual,True,1.0,[true],PASS,1.0,RAG-08,1.0,0.25,1.0,True,False,answered,[],False
+True,True,factual,True,1.0,"[true, true]",PASS,1.0,RAG-09,1.0,0.25,1.0,True,False,answered,[],False
+True,True,factual,True,1.0,[true],PASS,1.0,RAG-10,1.0,0.25,1.0,True,False,answered,[],False
+True,True,factual,True,1.0,"[true, true]",PASS,1.0,RAG-11,1.0,0.25,1.0,True,False,answered,[],False
+False,True,factual,True,1.0,"[false, true]",PASS,1.0,RAG-12,1.0,0.5,1.0,True,False,answered,[],False
+True,True,multi-fact,True,1.0,"[true, true]",PASS,1.0,RAG-13,1.0,0.5,1.0,True,False,answered,[],False
+True,True,multi-fact,True,1.0,"[true, true]",PASS,1.0,RAG-14,1.0,0.5,1.0,True,False,answered,[],False
+True,True,multi-fact,True,1.0,"[true, true]",PASS,1.0,RAG-15,1.0,0.25,1.0,True,False,answered,[],False
+True,True,multi-fact,True,1.0,"[true, true]",PASS,1.0,RAG-16,1.0,0.25,1.0,True,False,answered,[],False
+True,True,multi-fact,True,1.0,"[true, true]",PASS,1.0,RAG-17,1.0,0.5,1.0,True,False,answered,[],False
+True,True,multi-fact,True,1.0,"[true, true]",PASS,1.0,RAG-18,1.0,0.5,1.0,True,False,answered,[],False
+True,True,multi-fact,True,1.0,"[true, true, true]",PASS,1.0,RAG-19,1.0,0.25,1.0,True,False,answered,[],False
+True,True,multi-document,True,1.0,"[true, true]",PASS,1.0,RAG-20,1.0,0.5,1.0,True,False,answered,[],False
+True,True,multi-document,True,1.0,"[true, true, true]",PASS,1.0,RAG-21,1.0,0.5,1.0,True,False,answered,[],False
+False,True,multi-document,,1.0,"[false, false]",,1.0,RAG-22,1.0,0.5,1.0,True,False,rejected_invalid_citations,,True
+True,True,multi-document,True,1.0,"[true, true, true]",PASS,1.0,RAG-23,1.0,0.5,1.0,True,False,answered,[],False
+True,True,retrieval-limitation,True,1.0,[true],PASS,1.0,RAG-24,1.0,0.25,1.0,True,False,answered,[],False
+True,True,retrieval-limitation,True,1.0,[true],PASS,1.0,RAG-25,1.0,0.25,1.0,True,False,answered,[],False
+True,False,unanswerable,,,,,,RAG-26,,,,True,True,refused,,False
+True,False,unanswerable,,,,,,RAG-27,,,,True,True,refused,,False
+True,False,unanswerable,,,,,,RAG-28,,,,True,True,refused,,False
+True,False,unanswerable,,,,,,RAG-29,,,,True,True,refused,,False
+True,False,unanswerable,,,,,,RAG-30,,,,True,True,refused,,False

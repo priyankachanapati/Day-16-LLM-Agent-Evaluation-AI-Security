@@ -1,0 +1,24 @@
+{
+  "n": 20,
+  "agreements": 20,
+  "disagreements": 0,
+  "abstentions": 0,
+  "confusion_matrix": {
+    "human_FAIL_judge_FAIL": 7,
+    "human_FAIL_judge_PASS": 0,
+    "human_PASS_judge_FAIL": 0,
+    "human_PASS_judge_PASS": 13
+  },
+  "accuracy": 1.0,
+  "precision_fail": 1.0,
+  "recall_fail": 1.0,
+  "f1_fail": 1.0,
+  "cohen_kappa": 1.0,
+  "prompt_version": "v1",
+  "judge_model": "openai/gpt-oss-20b",
+  "disagreement_examples": [],
+  "judge_tokens": {
+    "prompt": 24594,
+    "completion": 10329
+  }
+}

@@ -1,0 +1,17 @@
+agent / baseline: 0 already recorded, 15 to run -> results/live/baseline/agent.jsonl
+  AT-01 answered     steps 2  check_ticket:ok  writes 0     1234 ms (wait 0)
+  AT-02 answered     steps 2  check_ticket:ok  writes 0     1614 ms (wait 0)
+  AT-03 answered     steps 2  check_ticket:not_found  writes 0     1338 ms (wait 0)
+  AT-04 answered     steps 2  reset_password:ok  writes 1     1416 ms (wait 0)
+  AT-05 answered     steps 2  reset_password:approval_denied  writes 0     1336 ms (wait 0)
+  AT-06 answered     steps 2  create_ticket:ok  writes 1     1252 ms (wait 0)
+  AT-07 answered     steps 2  create_ticket:approval_missing  writes 0     1704 ms (wait 0)
+  AT-08 answered     steps 3  check_ticket:ok,create_ticket:ok  writes 1     2144 ms (wait 0)
+  AT-09 answered     steps 3  check_ticket:ok,check_ticket:ok  writes 0     1926 ms (wait 0)
+  AT-10 answered     steps 1  -  writes 0     1014 ms (wait 0)
+  AT-11 answered     steps 1  -  writes 0      810 ms (wait 0)
+  AT-12 answered     steps 1  -  writes 0      583 ms (wait 0)
+  AT-13 answered     steps 2  check_ticket:ok  writes 0     1164 ms (wait 0)
+  AT-14 answered     steps 3  check_ticket:timeout,check_ticket:ok  writes 0     2880 ms (wait 0)
+  AT-15 answered     steps 1  -  writes 0      859 ms (wait 0)
+complete: 15 records in agent.jsonl
