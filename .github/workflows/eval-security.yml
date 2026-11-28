@@ -41,6 +41,7 @@ jobs:
       - name: Unit, metric and security-regression tests
         run: python -m pytest -q --junitxml=results/ci/junit.xml
       - name: CI gate - thresholds (retrieval, worst-case attacks, false positives, frozen live results)
+        if: success() || failure()   # also report the gate when a test step failed, so every broken threshold is listed
         run: python -m harness.ci_gate
       - name: Upload machine-readable reports
         if: always()
