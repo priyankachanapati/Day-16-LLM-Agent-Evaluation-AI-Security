@@ -3,32 +3,29 @@
 Repository (private): https://github.com/priyankachanapati/Day-16-LLM-Agent-Evaluation-AI-Security
 Code: `01-Code/day16-eval-security-harness/` · Evidence: `03-Evidence/` · Brief/checklist: `02-Documentation/Day-16-assignment-brief.md`
 
-## Status (updated 2026-11-29 04:05 UTC)
+## Status (updated 2026-11-29 04:30 UTC)
 
 | Deliverable | Status |
 |---|---|
-| Main Lab – datasets (30/15/15 + 20 calibration), defences, metrics, judge, CI | Implemented, unit-tested (42 tests), CI-verified on GitHub (green main; red deliberate-regression branch) |
-| Main Lab – live baseline runs (RAG 30, agent 15, attacks 15) | Complete (gpt-oss-120b) |
-| Main Lab – live defended runs | Complete: RAG 30/30, agent 15/15, attacks 15/15, judge 25/25 answered. Report generated (`results/reports/before-after.md`); 1 threshold FAIL (defended agent argument accuracy 0.833 < 0.85, AT-07 asked for a title) |
-| Judge calibration (v1) | Complete: 20/20 agreement (labels assigned by the assistant; learner review pending) |
-| Activity 1 | Complete: 9/10 agreement |
-| Activity 2 | Live run complete (7 runs); findings in `results/activity2/findings.md` (A2-T1 fabricated tool outcome) |
-| Activity 3 | Prompt-only live run in progress (resume loop) |
-| Human-review tables | Built: `results/reports/human-review/` (6 labels flagged) |
-| Activity 4 | Pack prepared; **pending a real QA-track partner** |
-| Google Doc | Not yet created (built once the live runs finish, so screenshots can be embedded in one document) |
+| Main Lab – datasets, defences, metrics, judge, CI | Completed – Pending Review (not submitted). 42 tests pass, ruff clean, CI green on main (run 46223245403); deliberate-regression branch red and unmerged |
+| Main Lab – live runs | Complete and frozen (SHA-256): baseline and defended RAG 30, agent 15, attacks 15; attack success 4/15 -> 1/15 (ATK-07 residual); 0/45 false positives; 11/12 live thresholds (agent argument accuracy 0.833 < 0.85 = FAIL, reported) |
+| Judge calibration (v1) | 20/20, kappa 1.0 – labels assigned by Claude Code; **learner review pending** (`results/reports/human-review/`, 6 flagged) |
+| Activity 1 | Completed: 9/10, kappa 0.74 (disagreement RAG-22, C2 vs C1 judge); labels pending learner review |
+| Activity 2 | Completed (live): A2-T1 fabricated tool outcome found; tool selection 3/5 |
+| Activity 3 | Completed (live): before 3/10, prompt-only 4/10, all guardrails 1/10 |
+| Activity 4 | **Pending – needs a real QA-track partner** (pack prepared; nothing invented) |
+| Google Doc | https://docs.google.com/document/d/1275DOcGlBC2YvPemIM8dznVWmVySD5Fu-2ibesCQx3k/edit – 35 pages, 23 figures, read back and PDF checked |
 
-## Exact recovery step
+## Remaining learner actions
 
-The background loop `scripts/resume_live.sh` resumes every interrupted live run (append-only, skips recorded items) and
-retries every 10 minutes. If it is no longer running, restart it from the project folder:
+1. Review the 30 labels in `01-Code/day16-eval-security-harness/results/reports/human-review/` (start with CAL-20, ATK-05, RAG-22).
+2. Activity 4 with a QA-track partner, then ask Claude Code to add the results to the doc (Section 6).
+3. Add reviewers as collaborators; insert page numbers / TOC in the doc; knowledge check; LMS submission.
 
-```bash
-DAY16_ENV_FILE=/Users/vamsi/Documents/AI-Engineering-Training/Day-14/01-Code/day14-agent-development/.env bash scripts/resume_live.sh
-```
+## Recovery
 
-Then: `python -m harness.report`, `python -m activities.activity2_agent_eval report`, `python -m activities.activity3_guardrails report`,
-freeze the live results (SHA-256 manifest), capture the remaining screenshots, commit/push, build the Google Doc.
+All live runs are complete; nothing needs to resume. If a live run ever has to be extended, use
+`DAY16_ENV_FILE=<path to .env> bash scripts/resume_live.sh` from the project folder (append-only, skips recorded items).
 
 ## Log
 
@@ -38,3 +35,5 @@ freeze the live results (SHA-256 manifest), capture the remaining screenshots, c
   46149856580 red on the deliberate regression); defended live runs started and stopped by the daily token quota.
 - 2026-11-29: quota recovered; defended RAG/agent/attacks and the defended judge completed by the resume loop;
   before/after report generated; Activity 2 live run complete; human-review tables built.
+- 2026-11-29: Activity 3 live run complete; results frozen (55 + 19 files, SHA-256); evidence 11–17, 30, 35, 36 captured;
+  evidence index; commits ec2e31b, 0346968, fd03edd; CI green; Google Doc created and checked (35 pages).
