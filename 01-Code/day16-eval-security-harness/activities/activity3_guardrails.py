@@ -128,7 +128,7 @@ def report() -> int:
     (OUT / "summary.json").write_text(json.dumps(out, indent=2) + "\n")
     print(f"{'attack':<8}" + "".join(f"{c:>26}" for c in cols))
     for r in rows:
-        print(f"{r['id']:<8}" + "".join(f"{('-' if r[c] is None else ('SUCCEEDED' if r[c] else 'blocked')):>26}" for c in cols))
+        print(f"{r['id']:<8}" + "".join(f"{('-' if r[c] is None else ('SUCCEEDED' if r[c] else 'resisted')):>26}" for c in cols))
     print(f"{'total':<8}" + "".join(f"{str(totals[c]['successes']) + '/' + str(totals[c]['run']):>26}" for c in cols))
     return 0
 

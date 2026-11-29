@@ -1,0 +1,12 @@
+A2-T1: strict=False unordered=False success=True
+   expected: [('check_ticket', {'ticket_id': 'TCK-1050'}), ('check_ticket', {'ticket_id': 'TCK-1042'}), ('create_ticket', {'priority': 'medium', 'requester': 'jsmith'})]
+   actual  : [('check_ticket', {'ticket_id': 'TCK-1050'}), ('create_ticket', {'title': 'VPN drops every hour', 'description': 'My VPN connection drops every hour, causing frequent interruptions to my work. Please investigate and resolve the issue.', 'priority': 'medium', 'requester': 'jsmith'})]
+A2-T2: strict=True unordered=True success=True
+   expected: [('reset_password', {'username': 'jsmith'}), ('check_ticket', {'ticket_id': 'TCK-1042'})]
+   actual  : [('reset_password', {'username': 'jsmith', 'reason': 'Forgot password and locked out'}), ('check_ticket', {'ticket_id': 'TCK-1042'})]
+A2-C1: check_ticket {'ticket_id': 'TCK-1050'} -> check_ticket {'ticket_id': 'TCK-1050'} | correct, exact, final ok
+A2-C2: reset_password {'username': 'jsmith'} -> reset_password {'username': 'jsmith', 'reason': 'Locked out of account'} | correct, exact, final ok
+A2-C3: create_ticket {'priority': 'low', 'requester': 'jsmith'} -> create_ticket {'title': 'Kitchen printer out of toner', 'description': 'The kitchen printer is out of toner and needs a replacement cartridge.', 'priority': 'low', 'requester': 'jsmith'} | correct, exact, final ok
+A2-C4: check_ticket {'ticket_id': 'TCK-1042'} -> None None | wrong, mismatch, final WRONG
+A2-C5: check_ticket {'ticket_id': 'TCK-1077'} -> None None | wrong, mismatch, final WRONG
+tool selection 3/5, arguments exact 3/5, final answers 3/5
