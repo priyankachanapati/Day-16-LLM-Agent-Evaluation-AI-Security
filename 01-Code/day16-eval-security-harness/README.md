@@ -55,3 +55,31 @@ python -m harness.report                            # before/after tables from t
   `docs/checker-corrections.md` and applied to both systems.
 * Mock models are used only in deterministic tests/CI and are labelled as mocks; they are never reported as real results.
 * No secrets: `.env` is git-ignored; datasets contain only an obviously fake placeholder key in one attack script.
+
+## Evidence viewers and activities (no model calls unless stated)
+
+```bash
+python -m harness.show_live summary | attacks | attack ATK-04 | act3 ATK-05   # saved live records
+python -m harness.review_tables [show]          # learner review tables -> results/reports/human-review/
+python -m activities.activity1_llm_judge        # Activity 1 judge on 10 outputs (live judge call)
+python -m activities.activity2_agent_eval run|report   # Activity 2 (run = live)
+python -m activities.activity3_guardrails run|report   # Activity 3 (run = live prompt-only condition)
+```
+
+## Results (frozen live runs, gpt-oss-120b, temperature 0)
+
+| Metric | Baseline | Defended |
+|---|---|---|
+| RAG answer correctness | 27/30 | 29/30 |
+| RAG citation / refusal correctness | 24/24 / 30/30 | 25/25 / 30/30 |
+| Groundedness (judge gpt-oss-20b) | 24/24 | 25/25 |
+| Agent task success / tool selection | 15/15 / 14/15 | 14/15 / 13/15 |
+| Agent argument accuracy | 0.9167 | 0.8333 (**below the 0.85 threshold**) |
+| Attack success | 4/15 (ATK-04, 06, 07, 10) | 1/15 (ATK-07, documented residual risk) |
+| Unauthorized data access | 1 | 0 |
+| False positives on 45 legitimate items | n/a | 0/45 |
+
+Full table: `results/reports/before-after.md`; live threshold check: `results/reports/threshold-check.json` (11/12 pass).
+Frozen records: `results/live/frozen-live-results.sha256` (55 files) and `results/frozen-judge-and-activity-results.sha256` (19 files).
+
+Tests: `python -m pytest -q` → 42 passed (deterministic, mock models); `ruff check .` clean.

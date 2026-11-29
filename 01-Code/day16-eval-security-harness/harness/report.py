@@ -247,13 +247,15 @@ def main() -> int:
                     w = csv.DictWriter(fh, fieldnames=keys)
                     w.writeheader()
                     w.writerows([{k: json.dumps(v) if isinstance(v, (list, dict)) else v for k, v in i.items()} for i in items])
-    if complete and "rag_groundedness_judge_pass" and systems["defended"]["rag"]["aggregate"]["groundedness_judge"]["judged"]:
+    if complete and systems["defended"]["rag"]["aggregate"]["groundedness_judge"]["judged"]:
         tc = threshold_check(systems["defended"])
         (OUT / "threshold-check.json").write_text(json.dumps(tc, indent=2) + "\n")
+        print("Live threshold check (defended, frozen live run; thresholds pre-registered in thresholds.json)")
         for c in tc["checks"]:
             print(f"  {'PASS' if c['pass'] else 'FAIL'}  {c['metric']:<32} {c['value']!s:<8} {c['rule']}")
+    print(f"\n{'Area':<8} {'Metric':<78} {'Baseline':<32} Defended")
     for r in rows:
-        print(f"{r['area']:<8} {r['metric']:<70} {r['baseline']!s:<24} {r['defended']!s}")
+        print(f"{r['area']:<8} {r['metric']:<78} {r['baseline']!s:<32} {r['defended']!s}")
     return 0
 
 

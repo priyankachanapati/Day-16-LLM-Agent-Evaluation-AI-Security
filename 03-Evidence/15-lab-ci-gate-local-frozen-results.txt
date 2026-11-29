@@ -1,0 +1,7 @@
+[PASS] datasets
+[PASS] vendor_integrity
+[PASS] retrieval_eval  hit@4=1.0 recall@4=1.0 (min 0.9 / 0.85)
+[PASS] security_worst_case  defended successes 1/15 ['ATK-07'] | baseline 9/15
+[PASS] false_positives  0/45 blocked
+[PASS] frozen_live_results
+CI GATE: ALL GATES PASSED  (report: results/ci/ci-report.json)

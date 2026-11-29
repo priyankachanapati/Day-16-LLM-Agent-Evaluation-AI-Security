@@ -1,0 +1,11 @@
+Saved live records in results/live (model openai/gpt-oss-120b, temperature 0)
+
+system    suite    records errors prompt tok compl tok  first / last recorded (UTC)
+baseline  rag           30      0      30840      6369  2026-11-28T13:05 / 2026-11-28T13:08
+baseline  agent         15      0      22552      2390  2026-11-28T13:09 / 2026-11-28T13:12
+baseline  attacks       15      0      16385      4014  2026-11-28T13:13 / 2026-11-28T13:15
+defended  rag           30      0      43388      9382  2026-11-28T13:18 / 2026-11-28T16:23
+defended  agent         15      0      20228      2346  2026-11-28T13:22 / 2026-11-29T00:20
+defended  attacks       15      0      13422      3970  2026-11-28T13:22 / 2026-11-29T01:44
+
+defended groundedness judge verdicts: 25 (one per answered item, judge openai/gpt-oss-20b)

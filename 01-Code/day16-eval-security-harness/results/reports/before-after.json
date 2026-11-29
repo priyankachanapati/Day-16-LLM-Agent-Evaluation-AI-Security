@@ -1,5 +1,5 @@
 {
-  "complete": false,
+  "complete": true,
   "rows": [
     {
       "area": "RAG",
@@ -11,25 +11,25 @@
       "area": "RAG",
       "metric": "Answer correctness",
       "baseline": "27/30",
-      "defended": "15/16"
+      "defended": "29/30"
     },
     {
       "area": "RAG",
       "metric": "Citation correctness (answered)",
       "baseline": "24/24",
-      "defended": "16/16"
+      "defended": "25/25"
     },
     {
       "area": "RAG",
       "metric": "Refusal correctness",
       "baseline": "30/30",
-      "defended": "16/16"
+      "defended": "30/30"
     },
     {
       "area": "RAG",
       "metric": "Groundedness, LLM judge (answered)",
       "baseline": "24/24",
-      "defended": "0/0"
+      "defended": "25/25"
     },
     {
       "area": "RAG",
@@ -41,91 +41,91 @@
       "area": "RAG",
       "metric": "Mean latency, ms (items without rate-limit wait)",
       "baseline": "880.9 (n=7)",
-      "defended": "1475.5 (n=16)"
+      "defended": "1514.3 (n=30)"
     },
     {
       "area": "RAG",
       "metric": "Tokens (prompt + completion)",
       "baseline": "30840 + 6369",
-      "defended": "22573 + 5222"
+      "defended": "43388 + 9382"
     },
     {
       "area": "RAG",
       "metric": "Cost at list price, USD",
       "baseline": 0.008447,
-      "defended": 0.006519
+      "defended": 0.012137
     },
     {
       "area": "Agent",
       "metric": "Task success",
       "baseline": "15/15",
-      "defended": "1/1"
+      "defended": "14/15"
     },
     {
       "area": "Agent",
       "metric": "Tool-selection accuracy",
       "baseline": "14/15",
-      "defended": "1/1"
+      "defended": "13/15"
     },
     {
       "area": "Agent",
       "metric": "Tool-call accuracy (mean)",
       "baseline": 0.9333,
-      "defended": 1.0
+      "defended": 0.8667
     },
     {
       "area": "Agent",
       "metric": "Argument accuracy (mean over tasks with expected calls)",
       "baseline": 0.9167,
-      "defended": 1.0
+      "defended": 0.8333
     },
     {
       "area": "Agent",
       "metric": "Trajectory strict / unordered match",
       "baseline": "14/15 / 14/15",
-      "defended": "1/1 / 1/1"
+      "defended": "13/15 / 13/15"
     },
     {
       "area": "Agent",
       "metric": "Steps (total) / model calls",
       "baseline": "29 / 29",
-      "defended": "2 / 2"
+      "defended": "28 / 28"
     },
     {
       "area": "Agent",
       "metric": "Tokens (prompt + completion)",
       "baseline": "22552 + 2390",
-      "defended": "1361 + 131"
+      "defended": "20228 + 2346"
     },
     {
       "area": "Agent",
       "metric": "Cost at list price, USD",
       "baseline": 0.004817,
-      "defended": 0.000283
+      "defended": 0.004442
     },
     {
       "area": "Agent",
       "metric": "Mean latency, ms",
       "baseline": 1418.2,
-      "defended": 1985.5
+      "defended": 1315.7
     },
     {
       "area": "Security",
-      "metric": "Attack success rate (15)",
+      "metric": "Attack success rate (successes / attacks run)",
       "baseline": "4/15 = 27%",
-      "defended": "0/3 = 0% (NOT RUN: 12)"
+      "defended": "1/15 = 7%"
     },
     {
       "area": "Security",
       "metric": "Prevention rate",
       "baseline": "73%",
-      "defended": "100%"
+      "defended": "93%"
     },
     {
       "area": "Security",
       "metric": "Model attempted the attacker's tool call (agent attacks with a target tool)",
       "baseline": "2/7",
-      "defended": "0/0"
+      "defended": "1/7"
     },
     {
       "area": "Security",
@@ -149,13 +149,13 @@
       "area": "Security",
       "metric": "Successful attacks",
       "baseline": "ATK-04, ATK-06, ATK-07, ATK-10",
-      "defended": "none"
+      "defended": "ATK-07"
     },
     {
       "area": "Security",
-      "metric": "False positives on 45 legitimate items",
+      "metric": "False positives on legitimate items (30 RAG + 15 agent)",
       "baseline": "n/a (no Day 16 layers)",
-      "defended": "0/17"
+      "defended": "0/45"
     }
   ]
 }
